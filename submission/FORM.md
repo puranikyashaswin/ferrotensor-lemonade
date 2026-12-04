@@ -39,7 +39,7 @@ Code: MIT or Apache-2.0. Adapter: Apache-2.0 (the license of its base model).
 
 ## Links
 
-- Entry repository: TODO repository URL
+- Entry repository: https://github.com/puranikyashaswin/ferrotensor-lemonade
 - Adapter on Hugging Face: TODO Hugging Face URL
-- Video: TODO video link
+- Video: https://github.com/puranikyashaswin/ferrotensor-lemonade/blob/main/video/demo.mp4
 - Results table: `results/live.md` in the repository

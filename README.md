@@ -7,7 +7,7 @@
 **Why trust it.** A commit froze the adapter, and the live sets were scored once. The table has paired McNemar tests, an overlap check and every loss.
 
 - Adapter: TODO Hugging Face URL
-- Video: TODO video link
+- Video: [video/demo.mp4](video/demo.mp4) (75 s, captions burned in; [captions.srt](video/captions.srt))
 - Training and evaluation code, data, raw outputs and the freeze record: this repository.
 
 ## Try it
