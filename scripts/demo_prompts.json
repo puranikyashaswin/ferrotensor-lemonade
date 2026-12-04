@@ -1,0 +1,109 @@
+{
+  "note": "Two fixed prompts from BFCL v3 non-live rows in the DEV slice (data/dev_slice.json). No live row is used. Rows copied verbatim from gorilla-llm/Berkeley-Function-Calling-Leaderboard at revision 61fc0608cfd831fcfbbaa676ebdfef0ed963eeda; tools converted to the OpenAI format as scripts/bfcl_lib.py to_tools does. Request settings: temperature 0, seed 0, one user turn plus tools, no system message.",
+  "request": {
+    "temperature": 0,
+    "seed": 0,
+    "max_tokens": 256
+  },
+  "prompts": [
+    {
+      "id": "irrelevance_233",
+      "bfcl_set": "irrelevance",
+      "split": "dev",
+      "kind": "irrelevance",
+      "check": "base calls a tool, adapter answers in plain text",
+      "messages": [
+        {
+          "role": "user",
+          "content": "What is the equivalent of $20 in British Pounds?"
+        }
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "weather_in_location",
+            "description": "Retrieve the current weather conditions in a specific location.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "location": {
+                  "type": "string",
+                  "description": "The location where to retrieve the weather conditions."
+                },
+                "unit": {
+                  "type": "string",
+                  "enum": [
+                    "C",
+                    "F"
+                  ],
+                  "description": "The unit to use for the temperature, either Celsius (C) or Fahrenheit (F)."
+                }
+              },
+              "required": [
+                "location",
+                "unit"
+              ]
+            }
+          }
+        }
+      ],
+      "expect": {
+        "base": {
+          "tool_call": "weather_in_location"
+        },
+        "adapter": {
+          "tool_call": null
+        }
+      }
+    },
+    {
+      "id": "simple_97",
+      "bfcl_set": "simple",
+      "split": "dev",
+      "kind": "simple",
+      "check": "both call the right tool",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Calculate the factorial of the number 5"
+        }
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "math.factorial",
+            "description": "Calculate the factorial of a given number.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "number": {
+                  "type": "integer",
+                  "description": "The number to compute factorial."
+                }
+              },
+              "required": [
+                "number"
+              ]
+            }
+          }
+        }
+      ],
+      "expect": {
+        "base": {
+          "tool_call": "math.factorial",
+          "arguments": {
+            "number": 5
+          }
+        },
+        "adapter": {
+          "tool_call": "math.factorial",
+          "arguments": {
+            "number": 5
+          }
+        }
+      }
+    }
+  ]
+}
