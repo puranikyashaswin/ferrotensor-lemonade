@@ -15,6 +15,7 @@ import os
 import re
 
 CATS = ["simple", "multiple", "parallel", "parallel_multiple", "irrelevance"]
+LIVE = ["live_simple", "live_multiple", "live_parallel", "live_parallel_multiple", "live_irrelevance"]
 WORD = re.compile(r"[a-z0-9_]+")
 
 
@@ -43,6 +44,7 @@ def main():
     ap.add_argument("--train", required=True); ap.add_argument("--bfcl", required=True)
     ap.add_argument("--report", required=True); ap.add_argument("--clean-out")
     ap.add_argument("--n", type=int, default=8)
+    ap.add_argument("--cats", default=",".join(CATS), help="comma list; 'all' = the five v3 sets and the five live sets")
     a = ap.parse_args()
     train = [json.loads(l) for l in open(os.path.expanduser(a.train))]
     h_names = collections.defaultdict(set)   # function key -> train row indexes
@@ -57,12 +59,13 @@ def main():
             h_grams_user[g].add(i)
     bad_rows = set()
     report = {"train_rows": len(train), "hermes_function_names": len(h_names), "n": a.n, "by_category": {}}
-    for cat in CATS:
+    cats = CATS + LIVE if a.cats == "all" else a.cats.split(",")
+    for cat in cats:
         rows = [json.loads(l) for l in open(f"{os.path.expanduser(a.bfcl)}/BFCL_v3_{cat}.json") if l.strip()]
         name_hit, q_hit, d_hit, any_hit = [], [], [], []
         shared_names = set()
         for r in rows:
-            q = r["question"][0][0]["content"]
+            q = " ".join(m["content"] for m in r["question"][0])  # live rows may carry a system turn and earlier turns
             names = {key(f["name"]) for f in r["function"]}
             hit_n = names & set(h_names)
             hit_q = ngrams(q, a.n) & set(h_grams_user)

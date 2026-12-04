@@ -25,6 +25,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import bfcl_lib as B  # noqa: E402
 
 CATS = ["simple", "multiple", "parallel", "parallel_multiple", "irrelevance"]
+LIVE_CATS = ["live_simple", "live_multiple", "live_parallel", "live_parallel_multiple", "live_irrelevance"]
 
 
 def load_cat(data, cat):
@@ -32,10 +33,15 @@ def load_cat(data, cat):
     gt = {}
     p = f"{data}/possible_answer/BFCL_v3_{cat}.json"
     if os.path.exists(p):
-        for l in open(p):
-            if l.strip():
-                r = json.loads(l)
-                gt[r["id"]] = r["ground_truth"]
+        answers = [json.loads(l) for l in open(p) if l.strip()]
+        gt = {r["id"]: r["ground_truth"] for r in answers}
+        if len(answers) == len(rows):
+            # The two files list the rows in the same order. One live row has a different id in each file
+            # (live_multiple_1052-79-0 against live_multiple_1052-279-0): pair those by position.
+            for row, ans in zip(rows, answers):
+                if row["id"] not in gt:
+                    assert row["id"].split("-")[0] == ans["id"].split("-")[0], (row["id"], ans["id"])
+                    gt[row["id"]] = ans["ground_truth"]
     return rows, gt
 
 
@@ -63,7 +69,8 @@ def score_record(rec, row, gt):
 def ask(url, model, row, max_tokens, seed):
     body = {
         "model": model,
-        "messages": [{"role": "user", "content": row["question"][0][0]["content"]}],
+        # v3 rows hold one user turn. A few live rows also hold a system turn or earlier turns: send them all, in order.
+        "messages": [{"role": m["role"], "content": m["content"]} for m in row["question"][0]],
         "tools": B.to_tools(row["function"]),
         "temperature": 0, "max_tokens": max_tokens, "seed": seed, "stream": False,
     }
@@ -125,6 +132,9 @@ def main():
             rows, gt = load_cat(data, cat)
             n_ok = 0
             for row in rows:
+                if any(isinstance(o, list) and not o for g in gt[row["id"]] for ps in g.values() for o in ps.values()):
+                    print("SELFTEST SKIP (a parameter with an empty allowed list)", row["id"])
+                    continue
                 calls = [B.gt_to_call(g) for g in gt[row["id"]]]
                 ok, why = B.check_answerable(calls, row["function"], gt[row["id"]])
                 n_ok += ok
