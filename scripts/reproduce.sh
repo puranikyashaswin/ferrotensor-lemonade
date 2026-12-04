@@ -152,7 +152,7 @@ def ask(model, row):
 def show(calls, text):
     if calls:
         return "TOOL CALL  " + "; ".join(f"{n}({json.dumps(a)})" for n, a in calls)
-    return "PLAIN TEXT " + textwrap.shorten(text, 84, placeholder=" ...")
+    return "PLAIN TEXT " + textwrap.shorten(text, 76, placeholder=" ...")
 
 
 def ok(want, calls):
