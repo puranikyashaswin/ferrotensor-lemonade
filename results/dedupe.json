@@ -1,0 +1,136 @@
+{
+ "train_rows": 1033,
+ "hermes_function_names": 2446,
+ "n": 8,
+ "by_category": {
+  "simple": {
+   "examples": 400,
+   "with_shared_function_name": 5,
+   "with_shared_question_ngram": 0,
+   "with_shared_description_ngram": 1,
+   "with_any_overlap": 6,
+   "shared_function_names": [
+    "book_hotel",
+    "find_recipes",
+    "get_current_weather",
+    "send_email"
+   ],
+   "example_ids_with_overlap": [
+    "simple_187",
+    "simple_211",
+    "simple_353",
+    "simple_382",
+    "simple_386",
+    "simple_392"
+   ]
+  },
+  "multiple": {
+   "examples": 200,
+   "with_shared_function_name": 5,
+   "with_shared_question_ngram": 0,
+   "with_shared_description_ngram": 2,
+   "with_any_overlap": 6,
+   "shared_function_names": [
+    "book_hotel",
+    "find_recipes",
+    "send_email"
+   ],
+   "example_ids_with_overlap": [
+    "multiple_95",
+    "multiple_120",
+    "multiple_182",
+    "multiple_187",
+    "multiple_190",
+    "multiple_191"
+   ]
+  },
+  "parallel": {
+   "examples": 200,
+   "with_shared_function_name": 3,
+   "with_shared_question_ngram": 1,
+   "with_shared_description_ngram": 0,
+   "with_any_overlap": 4,
+   "shared_function_names": [
+    "get_current_weather",
+    "get_exchange_rate",
+    "send_email"
+   ],
+   "example_ids_with_overlap": [
+    "parallel_58",
+    "parallel_156",
+    "parallel_193",
+    "parallel_199"
+   ]
+  },
+  "parallel_multiple": {
+   "examples": 200,
+   "with_shared_function_name": 3,
+   "with_shared_question_ngram": 3,
+   "with_shared_description_ngram": 3,
+   "with_any_overlap": 8,
+   "shared_function_names": [
+    "book_hotel",
+    "send_email",
+    "translate_text"
+   ],
+   "example_ids_with_overlap": [
+    "parallel_multiple_18",
+    "parallel_multiple_34",
+    "parallel_multiple_129",
+    "parallel_multiple_131",
+    "parallel_multiple_138",
+    "parallel_multiple_151",
+    "parallel_multiple_172",
+    "parallel_multiple_195"
+   ]
+  },
+  "irrelevance": {
+   "examples": 240,
+   "with_shared_function_name": 4,
+   "with_shared_question_ngram": 0,
+   "with_shared_description_ngram": 0,
+   "with_any_overlap": 4,
+   "shared_function_names": [
+    "add_product_to_cart",
+    "book_hotel",
+    "get_exchange_rate",
+    "identify_species"
+   ],
+   "example_ids_with_overlap": [
+    "irrelevance_33",
+    "irrelevance_46",
+    "irrelevance_55",
+    "irrelevance_229"
+   ]
+  }
+ },
+ "train_rows_with_any_overlap": 26,
+ "train_row_indexes_with_overlap": [
+  52,
+  99,
+  101,
+  130,
+  153,
+  176,
+  187,
+  195,
+  257,
+  345,
+  352,
+  390,
+  395,
+  423,
+  434,
+  465,
+  547,
+  624,
+  628,
+  635,
+  745,
+  767,
+  821,
+  853,
+  917,
+  1002
+ ]
+}

@@ -1,0 +1,34 @@
+{
+ "dropped_template_error": 1,
+ "dropped_unparsable_call": 793,
+ "rows_converted": 1099,
+ "rows_no_call": 10,
+ "rows_parallel_ge2": 611,
+ "kept": 1088,
+ "kept_max_tokens": 1745,
+ "kept_no_call": 10,
+ "kept_single_call": 475,
+ "kept_parallel_ge2": 603,
+ "train": 1033,
+ "val": 55,
+ "train_calls_hist": {
+  "0": 9,
+  "1": 457,
+  "2": 224,
+  "3": 265,
+  "4": 64,
+  "5": 8,
+  "6": 1,
+  "7": 1,
+  "9": 2,
+  "10": 1,
+  "11": 1
+ },
+ "val_calls_hist": {
+  "0": 1,
+  "1": 18,
+  "2": 17,
+  "3": 16,
+  "4": 3
+ }
+}

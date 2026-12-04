@@ -1,0 +1,35 @@
+0 done, 600 to run
+  50/600 5s
+  100/600 11s
+  150/600 16s
+  200/600 22s
+  250/600 27s
+  300/600 32s
+  350/600 37s
+  400/600 47s
+  450/600 50s
+  500/600 56s
+  550/600 66s
+  600/600 71s
+{
+ "simple": {
+  "n": 400,
+  "ast_correct": 326,
+  "ast_api_only": 326,
+  "api_valid": 398,
+  "ast_pct": 81.5,
+  "api_valid_pct": 99.5,
+  "errors": 0,
+  "decode_tok_s_mean": 101.5
+ },
+ "multiple": {
+  "n": 200,
+  "ast_correct": 158,
+  "ast_api_only": 158,
+  "api_valid": 198,
+  "ast_pct": 79.0,
+  "api_valid_pct": 99.0,
+  "errors": 0,
+  "decode_tok_s_mean": 88.9
+ }
+}

@@ -1,0 +1,407 @@
+085bf51ae556bc0a113ecf48e3c9d8af43dea21baab7da9b2cce14d0d3f7fdc5  gguf/Qwen2.5-0.5B-Instruct-Q4_K_M.gguf
+715753769e8243781cd4faaddae6315bfb6e0af0fc9f6d4a3ee0d53dc6d47c6c  gguf/Qwen2.5-0.5B-Instruct-f16.gguf
+8f525613493eab6ade34e89b3f0687008c5cdcafd10d912ff9af0c6104b7eb18  gguf/Qwen2.5-1.5B-Instruct-Q4_K_M.gguf
+7cfe41aec12c36ba9b80802887cdef9e6533e4dd7519c5c8a5f291f8441893ca  gguf/Qwen2.5-1.5B-Instruct-f16.gguf
+28e6552cf5fc5cb81a830bdbd4ba0d88bacae6a51e2250a34d3187fbc5ec4190  gguf/Qwen2.5-1.5B-Q4_K_M.gguf
+63a9b2e04140233884fa76fea81ecbc0781e5a7cfa854412c7dff9970267e7a0  gguf/Qwen2.5-1.5B-f16.gguf
+d2253231142cc52c12e498589e3f6c76b30f91e7841f7f95343163a74f0c0ebe  gguf/smoke05-adapter.gguf
+2026-12-04 11:03:23.877 [Info] (Process) 21.27.213.990 I slot print_timing: id  0 | task 72593 | prompt eval time =    1080.84 ms /   751 tokens (    1.44 ms per token,   694.83 tokens per second)
+2026-12-04 11:03:23.877 [Info] (Process) 21.27.214.136 I slot print_timing: id  0 | task 72593 |        eval time =   13650.07 ms /   768 tokens (   17.80 ms per token,    56.19 tokens per second)
+2026-12-04 11:03:23.877 [Info] (Process) 21.27.214.198 I slot print_timing: id  0 | task 72593 |       total time =   14730.91 ms /  1519 tokens
+2026-12-04 11:03:23.878 [Info] (Process) 21.27.214.240 I slot print_timing: id  0 | task 72593 |    graphs reused =      72760
+2026-12-04 11:03:23.878 [Info] (Process) 21.27.214.281 I slot print_timing: id  0 | task 72593 |   graph reallocs =          0    /     0        (same size) / (changed size)
+2026-12-04 11:03:23.878 [Info] (Process) 21.27.214.706 I slot      release: id  0 | task 72593 | stop processing: n_tokens = 1575, truncated = 0
+2026-12-04 11:03:23.878 [Info] (Telemetry) Inference completed: model=user.q15b-q4, tokens=1519 (in=751, out=768), ttft=1.08s, tps=56.19
+2026-12-04 11:03:23.880 [Info] (Server) POST /api/v1/chat/completions - 200 OK
+2026-12-04 11:03:23.882 [Info] (Process) 21.27.218.683 I slot       select: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 0.188 (> 0.100 thold), f_keep = 0.036
+2026-12-04 11:03:23.906 [Info] (Process) 21.27.242.910 I slot launch_slot_: id  0 | task 73362 | processing task, is_child = 0
+2026-12-04 11:03:27.255 [Info] (Process) 21.30.591.484 I slot print_timing: id  0 | task 73362 | n_gen =    189, tg =  62.63 t/s, tg_3s =  62.96 t/s
+2026-12-04 11:03:30.260 [Info] (Process) 21.33.596.272 I slot print_timing: id  0 | task 73362 | n_gen =    374, tg =  62.10 t/s, tg_3s =  61.57 t/s
+2026-12-04 11:03:33.271 [Info] (Process) 21.36.608.077 I slot print_timing: id  0 | task 73362 | n_gen =    554, tg =  61.32 t/s, tg_3s =  59.76 t/s
+2026-12-04 11:03:36.283 [Info] (Process) 21.39.618.995 I slot print_timing: id  0 | task 73362 | n_gen =    727, tg =  60.35 t/s, tg_3s =  57.46 t/s
+2026-12-04 11:03:37.000 [Info] (Process) 21.40.336.005 I slot print_timing: id  0 | task 73362 | prompt eval time =     346.71 ms /   247 tokens (    1.40 ms per token,   712.42 tokens per second)
+2026-12-04 11:03:37.000 [Info] (Process) 21.40.336.057 I slot print_timing: id  0 | task 73362 |        eval time =   12746.24 ms /   768 tokens (   16.62 ms per token,    60.17 tokens per second)
+2026-12-04 11:03:37.000 [Info] (Process) 21.40.336.075 I slot print_timing: id  0 | task 73362 |       total time =   13092.95 ms /  1015 tokens
+2026-12-04 11:03:37.000 [Info] (Process) 21.40.336.092 I slot print_timing: id  0 | task 73362 |    graphs reused =      73523
+2026-12-04 11:03:37.000 [Info] (Process) 21.40.336.107 I slot print_timing: id  0 | task 73362 |   graph reallocs =          0    /     0        (same size) / (changed size)
+2026-12-04 11:03:37.000 [Info] (Process) 21.40.336.464 I slot      release: id  0 | task 73362 | stop processing: n_tokens = 1071, truncated = 0
+2026-12-04 11:03:37.000 [Info] (Telemetry) Inference completed: model=user.q15b-q4, tokens=1015 (in=247, out=768), ttft=0.35s, tps=60.17
+2026-12-04 11:03:37.002 [Info] (Server) POST /api/v1/chat/completions - 200 OK
+2026-12-04 11:03:37.004 [Info] (Process) 21.40.340.558 I slot       select: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 0.215 (> 0.100 thold), f_keep = 0.053
+2026-12-04 11:03:37.020 [Info] (Process) 21.40.357.146 I slot launch_slot_: id  0 | task 74131 | processing task, is_child = 0
+2026-12-04 11:03:40.322 [Info] (Process) 21.43.658.031 I slot print_timing: id  0 | task 74131 | n_gen =    181, tg =  59.97 t/s, tg_3s =  60.30 t/s
+2026-12-04 11:03:43.332 [Info] (Process) 21.46.668.866 I slot print_timing: id  0 | task 74131 | n_gen =    367, tg =  60.87 t/s, tg_3s =  61.78 t/s
+2026-12-04 11:03:46.349 [Info] (Process) 21.49.685.300 I slot print_timing: id  0 | task 74131 | n_gen =    549, tg =  60.69 t/s, tg_3s =  60.34 t/s
+2026-12-04 11:03:49.363 [Info] (Process) 21.52.699.316 I slot print_timing: id  0 | task 74131 | n_gen =    720, tg =  59.70 t/s, tg_3s =  56.73 t/s
+2026-12-04 11:03:50.196 [Info] (Process) 21.53.532.253 I slot print_timing: id  0 | task 74131 | prompt eval time =     299.17 ms /   208 tokens (    1.44 ms per token,   695.25 tokens per second)
+2026-12-04 11:03:50.196 [Info] (Process) 21.53.532.260 I slot print_timing: id  0 | task 74131 |        eval time =   12875.91 ms /   768 tokens (   16.79 ms per token,    59.57 tokens per second)
+2026-12-04 11:03:50.196 [Info] (Process) 21.53.532.261 I slot print_timing: id  0 | task 74131 |       total time =   13175.08 ms /   976 tokens
+2026-12-04 11:03:50.196 [Info] (Process) 21.53.532.262 I slot print_timing: id  0 | task 74131 |    graphs reused =      74286
+2026-12-04 11:03:50.196 [Info] (Process) 21.53.532.263 I slot print_timing: id  0 | task 74131 |   graph reallocs =          0    /     0        (same size) / (changed size)
+2026-12-04 11:03:50.196 [Info] (Telemetry) Inference completed: model=user.q15b-q4, tokens=976 (in=208, out=768), ttft=0.30s, tps=59.57
+2026-12-04 11:03:50.198 [Info] (Process) 21.53.534.720 I slot      release: id  0 | task 74131 | stop processing: n_tokens = 1032, truncated = 0
+2026-12-04 11:03:50.198 [Info] (Server) POST /api/v1/chat/completions - 200 OK
+2026-12-04 11:03:50.201 [Info] (Process) 21.53.537.984 I slot       select: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 0.128 (> 0.100 thold), f_keep = 0.055
+2026-12-04 11:03:50.217 [Info] (Process) 21.53.553.367 I slot launch_slot_: id  0 | task 74900 | processing task, is_child = 0
+2026-12-04 11:03:53.780 [Info] (Process) 21.57.116.174 I slot print_timing: id  0 | task 74900 | n_gen =    188, tg =  62.09 t/s, tg_3s =  62.43 t/s
+2026-12-04 11:03:56.780 [Info] (Process) 22.00.116.899 I slot print_timing: id  0 | task 74900 | n_gen =    370, tg =  61.37 t/s, tg_3s =  60.65 t/s
+2026-12-04 11:03:58.807 [Info] (Process) 22.02.143.280 I slot print_timing: id  0 | task 74900 | prompt eval time =     551.24 ms /   389 tokens (    1.42 ms per token,   705.69 tokens per second)
+2026-12-04 11:03:58.807 [Info] (Process) 22.02.143.286 I slot print_timing: id  0 | task 74900 |        eval time =    8038.65 ms /   489 tokens (   16.47 ms per token,    60.71 tokens per second)
+2026-12-04 11:03:58.807 [Info] (Process) 22.02.143.287 I slot print_timing: id  0 | task 74900 |       total time =    8589.89 ms /   878 tokens
+2026-12-04 11:03:58.807 [Info] (Process) 22.02.143.289 I slot print_timing: id  0 | task 74900 |    graphs reused =      74771
+2026-12-04 11:03:58.807 [Info] (Process) 22.02.143.289 I slot print_timing: id  0 | task 74900 |   graph reallocs =          0    /     0        (same size) / (changed size)
+2026-12-04 11:03:58.807 [Info] (Process) 22.02.143.340 I slot      release: id  0 | task 74900 | stop processing: n_tokens = 934, truncated = 0
+2026-12-04 11:03:58.807 [Info] (Telemetry) Inference completed: model=user.q15b-q4, tokens=878 (in=389, out=489), ttft=0.55s, tps=60.71
+2026-12-04 11:03:58.809 [Info] (Server) POST /api/v1/chat/completions - 200 OK
+2026-12-04 11:03:58.812 [Info] (Process) 22.02.149.057 I slot       select: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 0.115 (> 0.100 thold), f_keep = 0.061
+2026-12-04 11:03:58.827 [Info] (Process) 22.02.163.609 I slot launch_slot_: id  0 | task 75390 | processing task, is_child = 0
+2026-12-04 11:04:02.437 [Info] (Process) 22.05.773.618 I slot print_timing: id  0 | task 75390 | n_gen =    185, tg =  61.27 t/s, tg_3s =  61.60 t/s
+2026-12-04 11:04:05.443 [Info] (Process) 22.08.779.525 I slot print_timing: id  0 | task 75390 | n_gen =    356, tg =  59.08 t/s, tg_3s =  56.89 t/s
+2026-12-04 11:04:08.444 [Info] (Process) 22.11.780.862 I slot print_timing: id  0 | task 75390 | n_gen =    531, tg =  58.82 t/s, tg_3s =  58.31 t/s
+2026-12-04 11:04:11.455 [Info] (Process) 22.14.791.549 I slot print_timing: id  0 | task 75390 | n_gen =    704, tg =  58.48 t/s, tg_3s =  57.46 t/s
+2026-12-04 11:04:12.571 [Info] (Process) 22.15.907.469 I slot print_timing: id  0 | task 75390 | prompt eval time =     606.80 ms /   437 tokens (    1.39 ms per token,   720.17 tokens per second)
+2026-12-04 11:04:12.571 [Info] (Process) 22.15.907.476 I slot print_timing: id  0 | task 75390 |        eval time =   13137.03 ms /   768 tokens (   17.13 ms per token,    58.38 tokens per second)
+2026-12-04 11:04:12.571 [Info] (Process) 22.15.907.477 I slot print_timing: id  0 | task 75390 |       total time =   13743.83 ms /  1205 tokens
+2026-12-04 11:04:12.571 [Info] (Process) 22.15.907.478 I slot print_timing: id  0 | task 75390 |    graphs reused =      75534
+2026-12-04 11:04:12.571 [Info] (Process) 22.15.907.478 I slot print_timing: id  0 | task 75390 |   graph reallocs =          0    /     0        (same size) / (changed size)
+2026-12-04 11:04:12.571 [Info] (Process) 22.15.907.531 I slot      release: id  0 | task 75390 | stop processing: n_tokens = 1261, truncated = 0
+2026-12-04 11:04:12.572 [Info] (Telemetry) Inference completed: model=user.q15b-q4, tokens=1205 (in=437, out=768), ttft=0.61s, tps=58.38
+2026-12-04 11:04:12.573 [Info] (Server) POST /api/v1/chat/completions - 200 OK
+2026-12-04 11:04:12.576 [Info] (Process) 22.15.912.622 I slot       select: id  0 | task -1 | selected slot by LRU, n_tokens = 1261, t_last = 3837089520
+2026-12-04 11:04:12.596 [Info] (Process) 22.15.932.405 I slot launch_slot_: id  0 | task 76159 | processing task, is_child = 0
+2026-12-04 11:04:16.341 [Info] (Process) 22.19.677.330 I slot print_timing: id  0 | task 76159 | n_gen =    185, tg =  61.19 t/s, tg_3s =  61.52 t/s
+2026-12-04 11:04:19.355 [Info] (Process) 22.22.691.824 I slot print_timing: id  0 | task 76159 | n_gen =    362, tg =  59.95 t/s, tg_3s =  58.72 t/s
+2026-12-04 11:04:22.355 [Info] (Process) 22.25.691.957 I slot print_timing: id  0 | task 76159 | n_gen =    535, tg =  59.19 t/s, tg_3s =  57.66 t/s
+2026-12-04 11:04:25.374 [Info] (Process) 22.28.708.697 I slot print_timing: id  0 | task 76159 | n_gen =    702, tg =  58.23 t/s, tg_3s =  55.36 t/s
+2026-12-04 11:04:26.532 [Info] (Process) 22.29.868.722 I slot print_timing: id  0 | task 76159 | prompt eval time =     737.59 ms /   528 tokens (    1.40 ms per token,   715.84 tokens per second)
+2026-12-04 11:04:26.532 [Info] (Process) 22.29.868.730 I slot print_timing: id  0 | task 76159 |        eval time =   13198.61 ms /   768 tokens (   17.21 ms per token,    58.11 tokens per second)
+2026-12-04 11:04:26.532 [Info] (Process) 22.29.868.730 I slot print_timing: id  0 | task 76159 |       total time =   13936.21 ms /  1296 tokens
+2026-12-04 11:04:26.532 [Info] (Process) 22.29.868.732 I slot print_timing: id  0 | task 76159 |    graphs reused =      76297
+2026-12-04 11:04:26.532 [Info] (Process) 22.29.868.732 I slot print_timing: id  0 | task 76159 |   graph reallocs =          0    /     0        (same size) / (changed size)
+2026-12-04 11:04:26.532 [Info] (Process) 22.29.868.792 I slot      release: id  0 | task 76159 | stop processing: n_tokens = 1352, truncated = 0
+2026-12-04 11:04:26.533 [Info] (Telemetry) Inference completed: model=user.q15b-q4, tokens=1296 (in=528, out=768), ttft=0.74s, tps=58.11
+2026-12-04 11:04:26.534 [Info] (Server) POST /api/v1/chat/completions - 200 OK
+2026-12-04 11:04:26.537 [Info] (Process) 22.29.873.253 I slot       select: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 0.118 (> 0.100 thold), f_keep = 0.042
+2026-12-04 11:04:26.557 [Info] (Process) 22.29.894.178 I slot launch_slot_: id  0 | task 76928 | processing task, is_child = 0
+2026-12-04 11:04:30.177 [Info] (Process) 22.33.513.080 I slot print_timing: id  0 | task 76928 | n_gen =    179, tg =  59.32 t/s, tg_3s =  59.65 t/s
+2026-12-04 11:04:33.192 [Info] (Process) 22.36.527.972 I slot print_timing: id  0 | task 76928 | n_gen =    361, tg =  59.85 t/s, tg_3s =  60.37 t/s
+2026-12-04 11:04:36.192 [Info] (Process) 22.39.528.460 I slot print_timing: id  0 | task 76928 | n_gen =    536, tg =  59.34 t/s, tg_3s =  58.32 t/s
+2026-12-04 11:04:39.196 [Info] (Process) 22.42.532.120 I slot print_timing: id  0 | task 76928 | n_gen =    709, tg =  58.90 t/s, tg_3s =  57.60 t/s
+2026-12-04 11:04:40.218 [Info] (Process) 22.43.554.181 I slot print_timing: id  0 | task 76928 | prompt eval time =     618.26 ms /   425 tokens (    1.45 ms per token,   687.42 tokens per second)
+2026-12-04 11:04:40.218 [Info] (Process) 22.43.554.189 I slot print_timing: id  0 | task 76928 |        eval time =   13041.72 ms /   768 tokens (   17.00 ms per token,    58.81 tokens per second)
+2026-12-04 11:04:40.218 [Info] (Process) 22.43.554.190 I slot print_timing: id  0 | task 76928 |       total time =   13659.98 ms /  1193 tokens
+2026-12-04 11:04:40.218 [Info] (Process) 22.43.554.191 I slot print_timing: id  0 | task 76928 |    graphs reused =      77060
+2026-12-04 11:04:40.218 [Info] (Process) 22.43.554.192 I slot print_timing: id  0 | task 76928 |   graph reallocs =          0    /     0        (same size) / (changed size)
+2026-12-04 11:04:40.218 [Info] (Process) 22.43.554.561 I slot      release: id  0 | task 76928 | stop processing: n_tokens = 1249, truncated = 0
+2026-12-04 11:04:40.218 [Info] (Telemetry) Inference completed: model=user.q15b-q4, tokens=1193 (in=425, out=768), ttft=0.62s, tps=58.81
+2026-12-04 11:04:40.220 [Info] (Server) POST /api/v1/chat/completions - 200 OK
+2026-12-04 11:04:40.223 [Info] (Process) 22.43.559.505 I slot       select: id  0 | task -1 | selected slot by LRU, n_tokens = 1249, t_last = 3864736568
+2026-12-04 11:04:40.242 [Info] (Process) 22.43.578.731 I slot launch_slot_: id  0 | task 77697 | processing task, is_child = 0
+2026-12-04 11:04:44.003 [Info] (Process) 22.47.339.845 I slot print_timing: id  0 | task 77697 | n_gen =    185, tg =  61.20 t/s, tg_3s =  61.53 t/s
+2026-12-04 11:04:47.008 [Info] (Process) 22.50.344.530 I slot print_timing: id  0 | task 77697 | n_gen =    361, tg =  59.89 t/s, tg_3s =  58.58 t/s
+2026-12-04 11:04:50.012 [Info] (Process) 22.53.348.212 I slot print_timing: id  0 | task 77697 | n_gen =    534, tg =  59.12 t/s, tg_3s =  57.60 t/s
+2026-12-04 11:04:53.027 [Info] (Process) 22.56.363.604 I slot print_timing: id  0 | task 77697 | n_gen =    700, tg =  58.10 t/s, tg_3s =  55.05 t/s
+2026-12-04 11:04:54.223 [Info] (Process) 22.57.559.009 I slot print_timing: id  0 | task 77697 | prompt eval time =     754.51 ms /   534 tokens (    1.41 ms per token,   707.74 tokens per second)
+2026-12-04 11:04:54.223 [Info] (Process) 22.57.559.065 I slot print_timing: id  0 | task 77697 |        eval time =   13225.71 ms /   768 tokens (   17.24 ms per token,    57.99 tokens per second)
+2026-12-04 11:04:54.223 [Info] (Process) 22.57.559.082 I slot print_timing: id  0 | task 77697 |       total time =   13980.23 ms /  1302 tokens
+2026-12-04 11:04:54.223 [Info] (Process) 22.57.559.099 I slot print_timing: id  0 | task 77697 |    graphs reused =      77823
+2026-12-04 11:04:54.223 [Info] (Process) 22.57.559.114 I slot print_timing: id  0 | task 77697 |   graph reallocs =          0    /     0        (same size) / (changed size)
+2026-12-04 11:04:54.223 [Info] (Process) 22.57.559.188 I slot      release: id  0 | task 77697 | stop processing: n_tokens = 1358, truncated = 0
+2026-12-04 11:04:54.223 [Info] (Telemetry) Inference completed: model=user.q15b-q4, tokens=1302 (in=534, out=768), ttft=0.75s, tps=57.99
+2026-12-04 11:04:54.225 [Info] (Server) POST /api/v1/chat/completions - 200 OK
+2026-12-04 11:04:54.228 [Info] (Process) 22.57.564.495 I slot       select: id  0 | task -1 | selected slot by LRU, n_tokens = 1358, t_last = 3878741192
+2026-12-04 11:04:54.249 [Info] (Process) 22.57.585.360 I slot launch_slot_: id  0 | task 78466 | processing task, is_child = 0
+2026-12-04 11:04:56.938 [Info] (Process) 23.00.274.188 I slot print_timing: id  0 | task 78466 | prompt eval time =     864.86 ms /   587 tokens (    1.47 ms per token,   678.72 tokens per second)
+2026-12-04 11:04:56.938 [Info] (Process) 23.00.274.233 I slot print_timing: id  0 | task 78466 |        eval time =    1823.92 ms /   113 tokens (   16.28 ms per token,    61.41 tokens per second)
+2026-12-04 11:04:56.938 [Info] (Process) 23.00.274.250 I slot print_timing: id  0 | task 78466 |       total time =    2688.78 ms /   700 tokens
+2026-12-04 11:04:56.938 [Info] (Process) 23.00.274.253 I slot print_timing: id  0 | task 78466 |    graphs reused =      77934
+2026-12-04 11:04:56.938 [Info] (Process) 23.00.274.253 I slot print_timing: id  0 | task 78466 |   graph reallocs =          0    /     0        (same size) / (changed size)
+2026-12-04 11:04:56.938 [Info] (Process) 23.00.274.309 I slot      release: id  0 | task 78466 | stop processing: n_tokens = 756, truncated = 0
+2026-12-04 11:04:56.938 [Info] (Telemetry) Inference completed: model=user.q15b-q4, tokens=700 (in=587, out=113), ttft=0.86s, tps=61.41
+2026-12-04 11:04:56.941 [Info] (Server) POST /api/v1/chat/completions - 200 OK
+2026-12-04 11:04:56.943 [Info] (Process) 23.00.279.605 I slot       select: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 0.142 (> 0.100 thold), f_keep = 0.075
+2026-12-04 11:04:56.955 [Info] (Process) 23.00.291.899 I slot launch_slot_: id  0 | task 78580 | processing task, is_child = 0
+2026-12-04 11:05:00.458 [Info] (Process) 23.03.794.371 I slot print_timing: id  0 | task 78580 | n_gen =    183, tg =  60.39 t/s, tg_3s =  60.72 t/s
+2026-12-04 11:05:03.462 [Info] (Process) 23.06.798.352 I slot print_timing: id  0 | task 78580 | n_gen =    366, tg =  60.65 t/s, tg_3s =  60.92 t/s
+2026-12-04 11:05:06.467 [Info] (Process) 23.09.803.929 I slot print_timing: id  0 | task 78580 | n_gen =    538, tg =  59.51 t/s, tg_3s =  57.23 t/s
+2026-12-04 11:05:09.481 [Info] (Process) 23.12.817.264 I slot print_timing: id  0 | task 78580 | n_gen =    706, tg =  58.57 t/s, tg_3s =  55.75 t/s
+2026-12-04 11:05:10.576 [Info] (Telemetry) Inference completed: model=user.q15b-q4, tokens=1113 (in=345, out=768), ttft=0.49s, tps=58.41
+2026-12-04 11:05:10.577 [Info] (Process) 23.13.912.330 I slot print_timing: id  0 | task 78580 | prompt eval time =     488.76 ms /   345 tokens (    1.42 ms per token,   705.87 tokens per second)
+2026-12-04 11:05:10.577 [Info] (Process) 23.13.912.337 I slot print_timing: id  0 | task 78580 |        eval time =   13131.63 ms /   768 tokens (   17.12 ms per token,    58.41 tokens per second)
+2026-12-04 11:05:10.577 [Info] (Process) 23.13.912.338 I slot print_timing: id  0 | task 78580 |       total time =   13620.38 ms /  1113 tokens
+2026-12-04 11:05:10.577 [Info] (Process) 23.13.912.339 I slot print_timing: id  0 | task 78580 |    graphs reused =      78697
+2026-12-04 11:05:10.577 [Info] (Process) 23.13.912.340 I slot print_timing: id  0 | task 78580 |   graph reallocs =          0    /     0        (same size) / (changed size)
+2026-12-04 11:05:10.577 [Info] (Process) 23.13.912.704 I slot      release: id  0 | task 78580 | stop processing: n_tokens = 1169, truncated = 0
+2026-12-04 11:05:10.580 [Info] (Server) POST /api/v1/chat/completions - 200 OK
+2026-12-04 11:05:10.581 [Info] (Process) 23.13.918.057 I slot       select: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 0.224 (> 0.100 thold), f_keep = 0.049
+2026-12-04 11:05:10.600 [Info] (Process) 23.13.936.401 I slot launch_slot_: id  0 | task 79349 | processing task, is_child = 0
+2026-12-04 11:05:13.890 [Info] (Process) 23.17.226.344 I slot print_timing: id  0 | task 79349 | n_gen =    184, tg =  60.92 t/s, tg_3s =  61.25 t/s
+2026-12-04 11:05:16.900 [Info] (Process) 23.20.236.216 I slot print_timing: id  0 | task 79349 | n_gen =    364, tg =  60.36 t/s, tg_3s =  59.80 t/s
+2026-12-04 11:05:19.900 [Info] (Process) 23.23.236.708 I slot print_timing: id  0 | task 79349 | n_gen =    532, tg =  58.90 t/s, tg_3s =  55.99 t/s
+2026-12-04 11:05:22.904 [Info] (Process) 23.26.240.578 I slot print_timing: id  0 | task 79349 | n_gen =    704, tg =  58.49 t/s, tg_3s =  57.26 t/s
+2026-12-04 11:05:24.033 [Info] (Process) 23.27.369.293 I slot print_timing: id  0 | task 79349 | prompt eval time =     285.71 ms /   197 tokens (    1.45 ms per token,   689.50 tokens per second)
+2026-12-04 11:05:24.033 [Info] (Process) 23.27.369.335 I slot print_timing: id  0 | task 79349 |        eval time =   13147.13 ms /   768 tokens (   17.14 ms per token,    58.34 tokens per second)
+2026-12-04 11:05:24.033 [Info] (Process) 23.27.369.352 I slot print_timing: id  0 | task 79349 |       total time =   13432.84 ms /   965 tokens
+2026-12-04 11:05:24.033 [Info] (Process) 23.27.369.369 I slot print_timing: id  0 | task 79349 |    graphs reused =      79460
+2026-12-04 11:05:24.033 [Info] (Process) 23.27.369.384 I slot print_timing: id  0 | task 79349 |   graph reallocs =          0    /     0        (same size) / (changed size)
+2026-12-04 11:05:24.033 [Info] (Process) 23.27.369.446 I slot      release: id  0 | task 79349 | stop processing: n_tokens = 1021, truncated = 0
+2026-12-04 11:05:24.034 [Info] (Telemetry) Inference completed: model=user.q15b-q4, tokens=965 (in=197, out=768), ttft=0.29s, tps=58.34
+2026-12-04 11:05:24.036 [Info] (Server) POST /api/v1/chat/completions - 200 OK
+2026-12-04 11:05:24.038 [Info] (Process) 23.27.374.404 I slot       select: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 0.253 (> 0.100 thold), f_keep = 0.056
+2026-12-04 11:05:24.054 [Info] (Process) 23.27.390.380 I slot launch_slot_: id  0 | task 80118 | processing task, is_child = 0
+2026-12-04 11:05:27.308 [Info] (Process) 23.30.644.863 I slot print_timing: id  0 | task 80118 | n_gen =    183, tg =  60.53 t/s, tg_3s =  60.86 t/s
+2026-12-04 11:05:30.319 [Info] (Process) 23.33.655.808 I slot print_timing: id  0 | task 80118 | n_gen =    364, tg =  60.32 t/s, tg_3s =  60.11 t/s
+2026-12-04 11:05:33.326 [Info] (Process) 23.36.662.963 I slot print_timing: id  0 | task 80118 | n_gen =    543, tg =  60.06 t/s, tg_3s =  59.52 t/s
+2026-12-04 11:05:36.342 [Info] (Process) 23.39.678.032 I slot print_timing: id  0 | task 80118 | n_gen =    715, tg =  59.30 t/s, tg_3s =  57.05 t/s
+2026-12-04 11:05:37.276 [Info] (Process) 23.40.612.704 I slot print_timing: id  0 | task 80118 | prompt eval time =     247.54 ms /   168 tokens (    1.47 ms per token,   678.69 tokens per second)
+2026-12-04 11:05:37.276 [Info] (Process) 23.40.612.745 I slot print_timing: id  0 | task 80118 |        eval time =   12974.74 ms /   768 tokens (   16.92 ms per token,    59.11 tokens per second)
+2026-12-04 11:05:37.276 [Info] (Process) 23.40.612.762 I slot print_timing: id  0 | task 80118 |       total time =   13222.27 ms /   936 tokens
+2026-12-04 11:05:37.276 [Info] (Process) 23.40.612.778 I slot print_timing: id  0 | task 80118 |    graphs reused =      80223
+2026-12-04 11:05:37.276 [Info] (Process) 23.40.612.794 I slot print_timing: id  0 | task 80118 |   graph reallocs =          0    /     0        (same size) / (changed size)
+2026-12-04 11:05:37.277 [Info] (Telemetry) Inference completed: model=user.q15b-q4, tokens=936 (in=168, out=768), ttft=0.25s, tps=59.11
+2026-12-04 11:05:37.277 [Info] (Process) 23.40.613.197 I slot      release: id  0 | task 80118 | stop processing: n_tokens = 992, truncated = 0
+2026-12-04 11:05:37.279 [Info] (Server) POST /api/v1/chat/completions - 200 OK
+2026-12-04 11:05:37.281 [Info] (Process) 23.40.617.316 I slot       select: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 0.222 (> 0.100 thold), f_keep = 0.057
+2026-12-04 11:05:37.296 [Info] (Process) 23.40.632.613 I slot launch_slot_: id  0 | task 80887 | processing task, is_child = 0
+2026-12-04 11:05:38.170 [Info] (Process) 23.41.506.787 I slot print_timing: id  0 | task 80887 | prompt eval time =     292.36 ms /   200 tokens (    1.46 ms per token,   684.09 tokens per second)
+2026-12-04 11:05:38.170 [Info] (Process) 23.41.506.826 I slot print_timing: id  0 | task 80887 |        eval time =     581.76 ms /    36 tokens (   16.62 ms per token,    60.16 tokens per second)
+2026-12-04 11:05:38.170 [Info] (Process) 23.41.506.829 I slot print_timing: id  0 | task 80887 |       total time =     874.12 ms /   236 tokens
+2026-12-04 11:05:38.170 [Info] (Process) 23.41.506.830 I slot print_timing: id  0 | task 80887 |    graphs reused =      80257
+2026-12-04 11:05:38.170 [Info] (Process) 23.41.506.830 I slot print_timing: id  0 | task 80887 |   graph reallocs =          0    /     0        (same size) / (changed size)
+2026-12-04 11:05:38.170 [Info] (Process) 23.41.506.875 I slot      release: id  0 | task 80887 | stop processing: n_tokens = 292, truncated = 0
+2026-12-04 11:05:38.172 [Info] (Telemetry) Inference completed: model=user.q15b-q4, tokens=236 (in=200, out=36), ttft=0.29s, tps=60.16
+2026-12-04 11:05:38.174 [Info] (Server) POST /api/v1/chat/completions - 200 OK
+2026-12-04 11:05:38.176 [Info] (Process) 23.41.512.551 I slot       select: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 0.207 (> 0.100 thold), f_keep = 0.195
+2026-12-04 11:05:38.181 [Info] (Process) 23.41.517.283 I slot launch_slot_: id  0 | task 80924 | processing task, is_child = 0
+2026-12-04 11:05:41.521 [Info] (Process) 23.44.857.218 I slot print_timing: id  0 | task 80924 | n_gen =    177, tg =  58.57 t/s, tg_3s =  58.90 t/s
+2026-12-04 11:05:44.524 [Info] (Process) 23.47.860.765 I slot print_timing: id  0 | task 80924 | n_gen =    345, tg =  57.25 t/s, tg_3s =  55.93 t/s
+2026-12-04 11:05:47.532 [Info] (Process) 23.50.867.613 I slot print_timing: id  0 | task 80924 | n_gen =    523, tg =  57.90 t/s, tg_3s =  59.20 t/s
+2026-12-04 11:05:50.538 [Info] (Process) 23.53.874.182 I slot print_timing: id  0 | task 80924 | n_gen =    695, tg =  57.73 t/s, tg_3s =  57.21 t/s
+2026-12-04 11:05:51.824 [Info] (Process) 23.55.160.353 I slot print_timing: id  0 | task 80924 | prompt eval time =     334.95 ms /   219 tokens (    1.53 ms per token,   653.84 tokens per second)
+2026-12-04 11:05:51.824 [Info] (Process) 23.55.160.394 I slot print_timing: id  0 | task 80924 |        eval time =   13308.08 ms /   768 tokens (   17.35 ms per token,    57.63 tokens per second)
+2026-12-04 11:05:51.824 [Info] (Process) 23.55.160.411 I slot print_timing: id  0 | task 80924 |       total time =   13643.02 ms /   987 tokens
+2026-12-04 11:05:51.824 [Info] (Process) 23.55.160.427 I slot print_timing: id  0 | task 80924 |    graphs reused =      81020
+2026-12-04 11:05:51.824 [Info] (Process) 23.55.160.443 I slot print_timing: id  0 | task 80924 |   graph reallocs =          0    /     0        (same size) / (changed size)
+2026-12-04 11:05:51.824 [Info] (Process) 23.55.160.761 I slot      release: id  0 | task 80924 | stop processing: n_tokens = 1043, truncated = 0
+2026-12-04 11:05:51.824 [Info] (Telemetry) Inference completed: model=user.q15b-q4, tokens=987 (in=219, out=768), ttft=0.33s, tps=57.63
+2026-12-04 11:05:51.826 [Info] (Server) POST /api/v1/chat/completions - 200 OK
+2026-12-04 11:05:51.829 [Info] (Process) 23.55.165.450 I slot       select: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 0.284 (> 0.100 thold), f_keep = 0.056
+2026-12-04 11:05:51.845 [Info] (Process) 23.55.181.860 I slot launch_slot_: id  0 | task 81693 | processing task, is_child = 0
+2026-12-04 11:05:55.067 [Info] (Process) 23.58.403.008 I slot print_timing: id  0 | task 81693 | n_gen =    183, tg =  60.59 t/s, tg_3s =  60.92 t/s
+2026-12-04 11:05:58.080 [Info] (Process) 24.01.416.432 I slot print_timing: id  0 | task 81693 | n_gen =    365, tg =  60.49 t/s, tg_3s =  60.40 t/s
+2026-12-04 11:06:01.082 [Info] (Process) 24.04.418.310 I slot print_timing: id  0 | task 81693 | n_gen =    544, tg =  60.21 t/s, tg_3s =  59.63 t/s
+2026-12-04 11:06:04.092 [Info] (Process) 24.07.428.508 I slot print_timing: id  0 | task 81693 | n_gen =    717, tg =  59.52 t/s, tg_3s =  57.47 t/s
+2026-12-04 11:06:05.039 [Info] (Process) 24.08.375.529 I slot print_timing: id  0 | task 81693 | prompt eval time =     217.24 ms /   146 tokens (    1.49 ms per token,   672.06 tokens per second)
+2026-12-04 11:06:05.039 [Info] (Process) 24.08.375.578 I slot print_timing: id  0 | task 81693 |        eval time =   12976.38 ms /   768 tokens (   16.92 ms per token,    59.11 tokens per second)
+2026-12-04 11:06:05.039 [Info] (Process) 24.08.375.595 I slot print_timing: id  0 | task 81693 |       total time =   13193.62 ms /   914 tokens
+2026-12-04 11:06:05.039 [Info] (Process) 24.08.375.612 I slot print_timing: id  0 | task 81693 |    graphs reused =      81783
+2026-12-04 11:06:05.039 [Info] (Process) 24.08.375.627 I slot print_timing: id  0 | task 81693 |   graph reallocs =          0    /     0        (same size) / (changed size)
+2026-12-04 11:06:05.039 [Info] (Process) 24.08.375.951 I slot      release: id  0 | task 81693 | stop processing: n_tokens = 971, truncated = 0
+2026-12-04 11:06:05.040 [Info] (Telemetry) Inference completed: model=user.q15b-q4, tokens=914 (in=146, out=768), ttft=0.22s, tps=59.11
+2026-12-04 11:06:05.042 [Info] (Server) POST /api/v1/chat/completions - 200 OK
+2026-12-04 11:06:05.044 [Info] (Process) 24.08.380.675 I slot       select: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 0.213 (> 0.100 thold), f_keep = 0.059
+2026-12-04 11:06:05.059 [Info] (Process) 24.08.395.657 I slot launch_slot_: id  0 | task 82462 | processing task, is_child = 0
+2026-12-04 11:06:08.380 [Info] (Process) 24.11.716.069 I slot print_timing: id  0 | task 82462 | n_gen =    175, tg =  57.68 t/s, tg_3s =  58.01 t/s
+2026-12-04 11:06:11.389 [Info] (Process) 24.14.725.411 I slot print_timing: id  0 | task 82462 | n_gen =    354, tg =  58.58 t/s, tg_3s =  59.48 t/s
+2026-12-04 11:06:14.393 [Info] (Process) 24.17.730.098 I slot print_timing: id  0 | task 82462 | n_gen =    530, tg =  58.58 t/s, tg_3s =  58.58 t/s
+2026-12-04 11:06:17.404 [Info] (Process) 24.20.740.245 I slot print_timing: id  0 | task 82462 | n_gen =    696, tg =  57.72 t/s, tg_3s =  55.15 t/s
+2026-12-04 11:06:18.673 [Info] (Process) 24.22.010.163 I slot print_timing: id  0 | task 82462 | prompt eval time =     303.83 ms /   210 tokens (    1.45 ms per token,   691.17 tokens per second)
+2026-12-04 11:06:18.674 [Info] (Process) 24.22.010.211 I slot print_timing: id  0 | task 82462 |        eval time =   13310.62 ms /   768 tokens (   17.35 ms per token,    57.62 tokens per second)
+2026-12-04 11:06:18.674 [Info] (Process) 24.22.010.229 I slot print_timing: id  0 | task 82462 |       total time =   13614.45 ms /   978 tokens
+2026-12-04 11:06:18.674 [Info] (Process) 24.22.010.246 I slot print_timing: id  0 | task 82462 |    graphs reused =      82546
+2026-12-04 11:06:18.674 [Info] (Process) 24.22.010.261 I slot print_timing: id  0 | task 82462 |   graph reallocs =          0    /     0        (same size) / (changed size)
+2026-12-04 11:06:18.674 [Info] (Telemetry) Inference completed: model=user.q15b-q4, tokens=978 (in=210, out=768), ttft=0.30s, tps=57.62
+2026-12-04 11:06:18.675 [Info] (Process) 24.22.011.915 I slot      release: id  0 | task 82462 | stop processing: n_tokens = 1034, truncated = 0
+2026-12-04 11:06:18.676 [Info] (Server) POST /api/v1/chat/completions - 200 OK
+2026-12-04 11:06:18.678 [Info] (Process) 24.22.014.778 I slot       select: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 0.230 (> 0.100 thold), f_keep = 0.056
+2026-12-04 11:06:18.694 [Info] (Process) 24.22.031.057 I slot launch_slot_: id  0 | task 83231 | processing task, is_child = 0
+2026-12-04 11:06:21.985 [Info] (Process) 24.25.321.410 I slot print_timing: id  0 | task 83231 | n_gen =    184, tg =  60.77 t/s, tg_3s =  61.11 t/s
+2026-12-04 11:06:24.998 [Info] (Process) 24.28.334.743 I slot print_timing: id  0 | task 83231 | n_gen =    364, tg =  60.25 t/s, tg_3s =  59.73 t/s
+2026-12-04 11:06:28.009 [Info] (Process) 24.31.345.720 I slot print_timing: id  0 | task 83231 | n_gen =    542, tg =  59.88 t/s, tg_3s =  59.12 t/s
+2026-12-04 11:06:31.021 [Info] (Process) 24.34.357.764 I slot print_timing: id  0 | task 83231 | n_gen =    710, tg =  58.85 t/s, tg_3s =  55.78 t/s
+2026-12-04 11:06:32.195 [Info] (Process) 24.35.531.516 I slot print_timing: id  0 | task 83231 | prompt eval time =     279.15 ms /   194 tokens (    1.44 ms per token,   694.96 tokens per second)
+2026-12-04 11:06:32.195 [Info] (Process) 24.35.531.523 I slot print_timing: id  0 | task 83231 |        eval time =   13221.25 ms /   768 tokens (   17.24 ms per token,    58.01 tokens per second)
+2026-12-04 11:06:32.195 [Info] (Process) 24.35.531.524 I slot print_timing: id  0 | task 83231 |       total time =   13500.41 ms /   962 tokens
+2026-12-04 11:06:32.195 [Info] (Process) 24.35.531.525 I slot print_timing: id  0 | task 83231 |    graphs reused =      83309
+2026-12-04 11:06:32.195 [Info] (Process) 24.35.531.526 I slot print_timing: id  0 | task 83231 |   graph reallocs =          0    /     0        (same size) / (changed size)
+2026-12-04 11:06:32.195 [Info] (Process) 24.35.531.569 I slot      release: id  0 | task 83231 | stop processing: n_tokens = 1019, truncated = 0
+2026-12-04 11:06:32.196 [Info] (Telemetry) Inference completed: model=user.q15b-q4, tokens=962 (in=194, out=768), ttft=0.28s, tps=58.01
+2026-12-04 11:06:32.199 [Info] (Server) POST /api/v1/chat/completions - 200 OK
+2026-12-04 11:06:32.201 [Info] (Process) 24.35.537.909 I slot       select: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 0.235 (> 0.100 thold), f_keep = 0.056
+2026-12-04 11:06:32.217 [Info] (Process) 24.35.553.892 I slot launch_slot_: id  0 | task 84000 | processing task, is_child = 0
+2026-12-04 11:06:35.500 [Info] (Process) 24.38.836.210 I slot print_timing: id  0 | task 84000 | n_gen =    182, tg =  60.23 t/s, tg_3s =  60.56 t/s
+2026-12-04 11:06:38.515 [Info] (Process) 24.41.851.947 I slot print_timing: id  0 | task 84000 | n_gen =    363, tg =  60.12 t/s, tg_3s =  60.02 t/s
+2026-12-04 11:06:41.530 [Info] (Process) 24.44.866.749 I slot print_timing: id  0 | task 84000 | n_gen =    542, tg =  59.87 t/s, tg_3s =  59.37 t/s
+2026-12-04 11:06:44.535 [Info] (Process) 24.47.871.958 I slot print_timing: id  0 | task 84000 | n_gen =    713, tg =  59.13 t/s, tg_3s =  56.90 t/s
+2026-12-04 11:06:45.503 [Info] (Process) 24.48.839.357 I slot print_timing: id  0 | task 84000 | prompt eval time =     277.09 ms /   186 tokens (    1.49 ms per token,   671.25 tokens per second)
+2026-12-04 11:06:45.503 [Info] (Process) 24.48.839.396 I slot print_timing: id  0 | task 84000 |        eval time =   13008.34 ms /   768 tokens (   16.96 ms per token,    58.96 tokens per second)
+2026-12-04 11:06:45.503 [Info] (Process) 24.48.839.413 I slot print_timing: id  0 | task 84000 |       total time =   13285.44 ms /   954 tokens
+2026-12-04 11:06:45.503 [Info] (Process) 24.48.839.415 I slot print_timing: id  0 | task 84000 |    graphs reused =      84072
+2026-12-04 11:06:45.503 [Info] (Process) 24.48.839.416 I slot print_timing: id  0 | task 84000 |   graph reallocs =          0    /     0        (same size) / (changed size)
+2026-12-04 11:06:45.503 [Info] (Process) 24.48.839.737 I slot      release: id  0 | task 84000 | stop processing: n_tokens = 1010, truncated = 0
+2026-12-04 11:06:45.503 [Info] (Telemetry) Inference completed: model=user.q15b-q4, tokens=954 (in=186, out=768), ttft=0.28s, tps=58.96
+2026-12-04 11:06:45.505 [Info] (Server) POST /api/v1/chat/completions - 200 OK
+2026-12-04 11:06:45.507 [Info] (Process) 24.48.843.595 I slot       select: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 0.253 (> 0.100 thold), f_keep = 0.056
+2026-12-04 11:06:45.523 [Info] (Process) 24.48.859.386 I slot launch_slot_: id  0 | task 84769 | processing task, is_child = 0
+2026-12-04 11:06:48.786 [Info] (Process) 24.52.122.477 I slot print_timing: id  0 | task 84769 | n_gen =    181, tg =  59.69 t/s, tg_3s =  60.03 t/s
+2026-12-04 11:06:51.793 [Info] (Process) 24.55.130.109 I slot print_timing: id  0 | task 84769 | n_gen =    356, tg =  58.94 t/s, tg_3s =  58.19 t/s
+2026-12-04 11:06:54.796 [Info] (Process) 24.58.132.329 I slot print_timing: id  0 | task 84769 | n_gen =    531, tg =  58.72 t/s, tg_3s =  58.29 t/s
+2026-12-04 11:06:57.813 [Info] (Process) 25.01.149.411 I slot print_timing: id  0 | task 84769 | n_gen =    693, tg =  57.46 t/s, tg_3s =  53.69 t/s
+2026-12-04 11:06:59.127 [Info] (Process) 25.02.463.876 I slot print_timing: id  0 | task 84769 | prompt eval time =     247.68 ms /   168 tokens (    1.47 ms per token,   678.30 tokens per second)
+2026-12-04 11:06:59.127 [Info] (Process) 25.02.463.923 I slot print_timing: id  0 | task 84769 |        eval time =   13356.76 ms /   768 tokens (   17.41 ms per token,    57.42 tokens per second)
+2026-12-04 11:06:59.127 [Info] (Process) 25.02.463.941 I slot print_timing: id  0 | task 84769 |       total time =   13604.44 ms /   936 tokens
+2026-12-04 11:06:59.127 [Info] (Process) 25.02.463.958 I slot print_timing: id  0 | task 84769 |    graphs reused =      84835
+2026-12-04 11:06:59.127 [Info] (Process) 25.02.463.973 I slot print_timing: id  0 | task 84769 |   graph reallocs =          0    /     0        (same size) / (changed size)
+2026-12-04 11:06:59.128 [Info] (Telemetry) Inference completed: model=user.q15b-q4, tokens=936 (in=168, out=768), ttft=0.25s, tps=57.42
+2026-12-04 11:06:59.128 [Info] (Process) 25.02.464.842 I slot      release: id  0 | task 84769 | stop processing: n_tokens = 992, truncated = 0
+2026-12-04 11:06:59.132 [Info] (Server) POST /api/v1/chat/completions - 200 OK
+2026-12-04 11:06:59.134 [Info] (Process) 25.02.470.875 I slot       select: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 0.222 (> 0.100 thold), f_keep = 0.058
+2026-12-04 11:06:59.150 [Info] (Process) 25.02.486.908 I slot launch_slot_: id  0 | task 85538 | processing task, is_child = 0
+2026-12-04 11:07:02.462 [Info] (Process) 25.05.798.253 I slot print_timing: id  0 | task 85538 | n_gen =    184, tg =  60.76 t/s, tg_3s =  61.09 t/s
+2026-12-04 11:07:02.593 [Info] (Process) 25.05.929.859 I slot print_timing: id  0 | task 85538 | prompt eval time =     299.47 ms /   203 tokens (    1.48 ms per token,   677.87 tokens per second)
+2026-12-04 11:07:02.593 [Info] (Process) 25.05.929.969 I slot print_timing: id  0 | task 85538 |        eval time =    3143.38 ms /   192 tokens (   16.46 ms per token,    60.76 tokens per second)
+2026-12-04 11:07:02.593 [Info] (Process) 25.05.929.973 I slot print_timing: id  0 | task 85538 |       total time =    3442.85 ms /   395 tokens
+2026-12-04 11:07:02.593 [Info] (Process) 25.05.929.974 I slot print_timing: id  0 | task 85538 |    graphs reused =      85025
+2026-12-04 11:07:02.593 [Info] (Process) 25.05.929.974 I slot print_timing: id  0 | task 85538 |   graph reallocs =          0    /     0        (same size) / (changed size)
+2026-12-04 11:07:02.593 [Info] (Process) 25.05.930.103 I slot      release: id  0 | task 85538 | stop processing: n_tokens = 452, truncated = 0
+2026-12-04 11:07:02.594 [Info] (Telemetry) Inference completed: model=user.q15b-q4, tokens=395 (in=203, out=192), ttft=0.30s, tps=60.76
+2026-12-04 11:07:02.597 [Info] (Server) POST /api/v1/chat/completions - 200 OK
+2026-12-04 11:07:02.599 [Info] (Process) 25.05.935.823 I slot       select: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 0.252 (> 0.100 thold), f_keep = 0.126
+2026-12-04 11:07:02.606 [Info] (Process) 25.05.943.193 I slot launch_slot_: id  0 | task 85731 | processing task, is_child = 0
+2026-12-04 11:07:05.870 [Info] (Process) 25.09.204.225 I slot print_timing: id  0 | task 85731 | n_gen =    183, tg =  60.46 t/s, tg_3s =  60.79 t/s
+2026-12-04 11:07:08.876 [Info] (Process) 25.12.211.410 I slot print_timing: id  0 | task 85731 | n_gen =    367, tg =  60.82 t/s, tg_3s =  61.19 t/s
+2026-12-04 11:07:11.879 [Info] (Process) 25.15.215.299 I slot print_timing: id  0 | task 85731 | n_gen =    550, tg =  60.86 t/s, tg_3s =  60.92 t/s
+2026-12-04 11:07:14.891 [Info] (Process) 25.18.227.497 I slot print_timing: id  0 | task 85731 | n_gen =    725, tg =  60.17 t/s, tg_3s =  58.10 t/s
+2026-12-04 11:07:15.630 [Info] (Process) 25.18.966.903 I slot print_timing: id  0 | task 85731 | prompt eval time =     250.84 ms /   169 tokens (    1.48 ms per token,   673.74 tokens per second)
+2026-12-04 11:07:15.630 [Info] (Process) 25.18.967.047 I slot print_timing: id  0 | task 85731 |        eval time =   12772.79 ms /   768 tokens (   16.65 ms per token,    60.05 tokens per second)
+2026-12-04 11:07:15.630 [Info] (Process) 25.18.967.100 I slot print_timing: id  0 | task 85731 |       total time =   13023.63 ms /   937 tokens
+2026-12-04 11:07:15.630 [Info] (Process) 25.18.967.152 I slot print_timing: id  0 | task 85731 |    graphs reused =      85788
+2026-12-04 11:07:15.630 [Info] (Process) 25.18.967.193 I slot print_timing: id  0 | task 85731 |   graph reallocs =          0    /     0        (same size) / (changed size)
+2026-12-04 11:07:15.631 [Info] (Process) 25.18.967.276 I slot      release: id  0 | task 85731 | stop processing: n_tokens = 993, truncated = 0
+2026-12-04 11:07:15.631 [Info] (Telemetry) Inference completed: model=user.q15b-q4, tokens=937 (in=169, out=768), ttft=0.25s, tps=60.05
+2026-12-04 11:07:15.634 [Info] (Server) POST /api/v1/chat/completions - 200 OK
+2026-12-04 11:07:15.637 [Info] (Process) 25.18.973.482 I slot       select: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 0.212 (> 0.100 thold), f_keep = 0.057
+2026-12-04 11:07:15.652 [Info] (Process) 25.18.988.841 I slot launch_slot_: id  0 | task 86500 | processing task, is_child = 0
+2026-12-04 11:07:18.961 [Info] (Process) 25.22.297.823 I slot print_timing: id  0 | task 86500 | n_gen =    188, tg =  62.27 t/s, tg_3s =  62.60 t/s
+2026-12-04 11:07:21.970 [Info] (Process) 25.25.306.479 I slot print_timing: id  0 | task 86500 | n_gen =    365, tg =  60.55 t/s, tg_3s =  58.83 t/s
+2026-12-04 11:07:24.984 [Info] (Process) 25.28.320.794 I slot print_timing: id  0 | task 86500 | n_gen =    541, tg =  59.83 t/s, tg_3s =  58.39 t/s
+2026-12-04 11:07:27.986 [Info] (Process) 25.31.322.381 I slot print_timing: id  0 | task 86500 | n_gen =    716, tg =  59.45 t/s, tg_3s =  58.30 t/s
+2026-12-04 11:07:28.880 [Info] (Process) 25.32.216.770 I slot print_timing: id  0 | task 86500 | prompt eval time =     305.76 ms /   212 tokens (    1.44 ms per token,   693.35 tokens per second)
+2026-12-04 11:07:28.880 [Info] (Process) 25.32.216.777 I slot print_timing: id  0 | task 86500 |        eval time =   12922.14 ms /   768 tokens (   16.85 ms per token,    59.36 tokens per second)
+2026-12-04 11:07:28.880 [Info] (Process) 25.32.216.777 I slot print_timing: id  0 | task 86500 |       total time =   13227.90 ms /   980 tokens
+2026-12-04 11:07:28.880 [Info] (Process) 25.32.216.779 I slot print_timing: id  0 | task 86500 |    graphs reused =      86551
+2026-12-04 11:07:28.880 [Info] (Process) 25.32.216.779 I slot print_timing: id  0 | task 86500 |   graph reallocs =          0    /     0        (same size) / (changed size)
+2026-12-04 11:07:28.880 [Info] (Process) 25.32.216.820 I slot      release: id  0 | task 86500 | stop processing: n_tokens = 1036, truncated = 0
+2026-12-04 11:07:28.881 [Info] (Telemetry) Inference completed: model=user.q15b-q4, tokens=980 (in=212, out=768), ttft=0.31s, tps=59.36
+2026-12-04 11:07:28.884 [Info] (Server) POST /api/v1/chat/completions - 200 OK
+2026-12-04 11:07:28.886 [Info] (Process) 25.32.222.443 I slot       select: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 0.217 (> 0.100 thold), f_keep = 0.055
+2026-12-04 11:07:28.902 [Info] (Process) 25.32.238.916 I slot launch_slot_: id  0 | task 87269 | processing task, is_child = 0
+2026-12-04 11:07:32.221 [Info] (Process) 25.35.557.492 I slot print_timing: id  0 | task 87269 | n_gen =    191, tg =  63.04 t/s, tg_3s =  63.37 t/s
+2026-12-04 11:07:35.237 [Info] (Process) 25.38.573.559 I slot print_timing: id  0 | task 87269 | n_gen =    377, tg =  62.35 t/s, tg_3s =  61.67 t/s
+2026-12-04 11:07:38.250 [Info] (Process) 25.41.586.916 I slot print_timing: id  0 | task 87269 | n_gen =    559, tg =  61.70 t/s, tg_3s =  60.40 t/s
+2026-12-04 11:07:41.251 [Info] (Process) 25.44.587.092 I slot print_timing: id  0 | task 87269 | n_gen =    734, tg =  60.86 t/s, tg_3s =  58.33 t/s
+2026-12-04 11:07:41.842 [Info] (Process) 25.45.178.267 I slot print_timing: id  0 | task 87269 | prompt eval time =     304.52 ms /   206 tokens (    1.48 ms per token,   676.48 tokens per second)
+2026-12-04 11:07:41.842 [Info] (Process) 25.45.178.275 I slot print_timing: id  0 | task 87269 |        eval time =   12634.81 ms /   768 tokens (   16.47 ms per token,    60.71 tokens per second)
+2026-12-04 11:07:41.842 [Info] (Process) 25.45.178.276 I slot print_timing: id  0 | task 87269 |       total time =   12939.33 ms /   974 tokens
+2026-12-04 11:07:41.842 [Info] (Process) 25.45.178.277 I slot print_timing: id  0 | task 87269 |    graphs reused =      87314
+2026-12-04 11:07:41.842 [Info] (Process) 25.45.178.277 I slot print_timing: id  0 | task 87269 |   graph reallocs =          0    /     0        (same size) / (changed size)
+2026-12-04 11:07:41.842 [Info] (Process) 25.45.178.319 I slot      release: id  0 | task 87269 | stop processing: n_tokens = 1030, truncated = 0
+2026-12-04 11:07:41.842 [Info] (Telemetry) Inference completed: model=user.q15b-q4, tokens=974 (in=206, out=768), ttft=0.30s, tps=60.71
+2026-12-04 11:07:41.844 [Info] (Server) POST /api/v1/chat/completions - 200 OK
+2026-12-04 11:07:41.847 [Info] (Process) 25.45.182.940 I slot       select: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 0.237 (> 0.100 thold), f_keep = 0.055
+2026-12-04 11:07:41.862 [Info] (Process) 25.45.198.929 I slot launch_slot_: id  0 | task 88038 | processing task, is_child = 0
+2026-12-04 11:07:45.130 [Info] (Process) 25.48.466.633 I slot print_timing: id  0 | task 88038 | n_gen =    184, tg =  60.94 t/s, tg_3s =  61.28 t/s
+2026-12-04 11:07:48.141 [Info] (Process) 25.51.477.047 I slot print_timing: id  0 | task 88038 | n_gen =    357, tg =  59.20 t/s, tg_3s =  57.47 t/s
+2026-12-04 11:07:51.146 [Info] (Process) 25.54.482.966 I slot print_timing: id  0 | task 88038 | n_gen =    540, tg =  59.76 t/s, tg_3s =  60.88 t/s
+2026-12-04 11:07:54.163 [Info] (Process) 25.57.499.736 I slot print_timing: id  0 | task 88038 | n_gen =    716, tg =  59.41 t/s, tg_3s =  58.34 t/s
+2026-12-04 11:07:55.062 [Info] (Process) 25.58.398.400 I slot print_timing: id  0 | task 88038 | prompt eval time =     264.84 ms /   184 tokens (    1.44 ms per token,   694.75 tokens per second)
+2026-12-04 11:07:55.062 [Info] (Process) 25.58.398.440 I slot print_timing: id  0 | task 88038 |        eval time =   12934.60 ms /   768 tokens (   16.86 ms per token,    59.30 tokens per second)
+2026-12-04 11:07:55.062 [Info] (Process) 25.58.398.456 I slot print_timing: id  0 | task 88038 |       total time =   13199.44 ms /   952 tokens
+2026-12-04 11:07:55.062 [Info] (Process) 25.58.398.473 I slot print_timing: id  0 | task 88038 |    graphs reused =      88077
+2026-12-04 11:07:55.062 [Info] (Process) 25.58.398.488 I slot print_timing: id  0 | task 88038 |   graph reallocs =          0    /     0        (same size) / (changed size)
+2026-12-04 11:07:55.062 [Info] (Telemetry) Inference completed: model=user.q15b-q4, tokens=952 (in=184, out=768), ttft=0.26s, tps=59.30
+2026-12-04 11:07:55.064 [Info] (Process) 25.58.400.114 I slot      release: id  0 | task 88038 | stop processing: n_tokens = 1008, truncated = 0
+2026-12-04 11:07:55.065 [Info] (Server) POST /api/v1/chat/completions - 200 OK
+2026-12-04 11:07:55.066 [Info] (Process) 25.58.402.960 I slot       select: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 0.244 (> 0.100 thold), f_keep = 0.057
+2026-12-04 11:07:55.082 [Info] (Process) 25.58.418.366 I slot launch_slot_: id  0 | task 88807 | processing task, is_child = 0
+2026-12-04 11:07:58.337 [Info] (Process) 26.01.673.720 I slot print_timing: id  0 | task 88807 | n_gen =    186, tg =  61.63 t/s, tg_3s =  61.96 t/s
+2026-12-04 11:08:01.339 [Info] (Process) 26.04.675.591 I slot print_timing: id  0 | task 88807 | n_gen =    369, tg =  61.30 t/s, tg_3s =  60.96 t/s
+2026-12-04 11:08:04.344 [Info] (Process) 26.07.680.417 I slot print_timing: id  0 | task 88807 | n_gen =    553, tg =  61.28 t/s, tg_3s =  61.23 t/s
+2026-12-04 11:08:07.352 [Info] (Process) 26.10.688.505 I slot print_timing: id  0 | task 88807 | n_gen =    726, tg =  60.33 t/s, tg_3s =  57.51 t/s
+2026-12-04 11:08:08.102 [Info] (Process) 26.11.438.931 I slot print_timing: id  0 | task 88807 | prompt eval time =     253.53 ms /   177 tokens (    1.43 ms per token,   698.15 tokens per second)
+2026-12-04 11:08:08.102 [Info] (Process) 26.11.438.937 I slot print_timing: id  0 | task 88807 |        eval time =   12766.94 ms /   768 tokens (   16.65 ms per token,    60.08 tokens per second)
+2026-12-04 11:08:08.102 [Info] (Process) 26.11.438.938 I slot print_timing: id  0 | task 88807 |       total time =   13020.47 ms /   945 tokens
+2026-12-04 11:08:08.102 [Info] (Process) 26.11.438.939 I slot print_timing: id  0 | task 88807 |    graphs reused =      88840
+2026-12-04 11:08:08.102 [Info] (Process) 26.11.438.940 I slot print_timing: id  0 | task 88807 |   graph reallocs =          0    /     0        (same size) / (changed size)
+2026-12-04 11:08:08.102 [Info] (Process) 26.11.438.985 I slot      release: id  0 | task 88807 | stop processing: n_tokens = 1001, truncated = 0
+2026-12-04 11:08:08.104 [Info] (Telemetry) Inference completed: model=user.q15b-q4, tokens=945 (in=177, out=768), ttft=0.25s, tps=60.08
+2026-12-04 11:08:08.105 [Info] (Server) POST /api/v1/chat/completions - 200 OK
+2026-12-04 11:08:08.107 [Info] (Process) 26.11.443.807 I slot       select: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 0.231 (> 0.100 thold), f_keep = 0.057
+2026-12-04 11:08:08.123 [Info] (Process) 26.11.459.328 I slot launch_slot_: id  0 | task 89576 | processing task, is_child = 0
+2026-12-04 11:08:11.411 [Info] (Process) 26.14.747.285 I slot print_timing: id  0 | task 89576 | n_gen =    177, tg =  58.46 t/s, tg_3s =  58.79 t/s
+2026-12-04 11:08:14.421 [Info] (Process) 26.17.757.677 I slot print_timing: id  0 | task 89576 | n_gen =    363, tg =  60.12 t/s, tg_3s =  61.79 t/s
+2026-12-04 11:08:17.424 [Info] (Process) 26.20.761.125 I slot print_timing: id  0 | task 89576 | n_gen =    547, tg =  60.50 t/s, tg_3s =  61.26 t/s
+2026-12-04 11:08:20.436 [Info] (Process) 26.23.773.075 I slot print_timing: id  0 | task 89576 | n_gen =    724, tg =  60.07 t/s, tg_3s =  58.77 t/s
+2026-12-04 11:08:21.188 [Info] (Process) 26.24.524.224 I slot print_timing: id  0 | task 89576 | prompt eval time =     277.27 ms /   190 tokens (    1.46 ms per token,   685.26 tokens per second)
+2026-12-04 11:08:21.188 [Info] (Process) 26.24.524.356 I slot print_timing: id  0 | task 89576 |        eval time =   12787.57 ms /   768 tokens (   16.67 ms per token,    59.98 tokens per second)
+2026-12-04 11:08:21.188 [Info] (Process) 26.24.524.406 I slot print_timing: id  0 | task 89576 |       total time =   13064.84 ms /   958 tokens
+2026-12-04 11:08:21.188 [Info] (Process) 26.24.524.448 I slot print_timing: id  0 | task 89576 |    graphs reused =      89603
+2026-12-04 11:08:21.188 [Info] (Process) 26.24.524.489 I slot print_timing: id  0 | task 89576 |   graph reallocs =          0    /     0        (same size) / (changed size)
+2026-12-04 11:08:21.188 [Info] (Process) 26.24.524.826 I slot      release: id  0 | task 89576 | stop processing: n_tokens = 1014, truncated = 0
+2026-12-04 11:08:21.188 [Info] (Telemetry) Inference completed: model=user.q15b-q4, tokens=958 (in=190, out=768), ttft=0.28s, tps=59.98
+2026-12-04 11:08:21.190 [Info] (Server) POST /api/v1/chat/completions - 200 OK
+2026-12-04 11:08:21.193 [Info] (Process) 26.24.529.460 I slot       select: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 0.253 (> 0.100 thold), f_keep = 0.056
+2026-12-04 11:08:21.209 [Info] (Process) 26.24.545.448 I slot launch_slot_: id  0 | task 90345 | processing task, is_child = 0
+2026-12-04 11:08:24.517 [Info] (Process) 26.27.853.325 I slot print_timing: id  0 | task 90345 | n_gen =    190, tg =  62.70 t/s, tg_3s =  63.03 t/s
+2026-12-04 11:08:27.517 [Info] (Process) 26.30.853.363 I slot print_timing: id  0 | task 90345 | n_gen =    376, tg =  62.35 t/s, tg_3s =  62.00 t/s
+2026-12-04 11:08:30.534 [Info] (Process) 26.33.870.935 I slot print_timing: id  0 | task 90345 | n_gen =    560, tg =  61.89 t/s, tg_3s =  60.98 t/s
+2026-12-04 11:08:33.535 [Info] (Process) 26.36.871.879 I slot print_timing: id  0 | task 90345 | n_gen =    732, tg =  60.75 t/s, tg_3s =  57.32 t/s
+2026-12-04 11:08:34.242 [Info] (Process) 26.37.578.933 I slot print_timing: id  0 | task 90345 | prompt eval time =     293.52 ms /   168 tokens (    1.75 ms per token,   572.37 tokens per second)
+2026-12-04 11:08:34.242 [Info] (Process) 26.37.578.940 I slot print_timing: id  0 | task 90345 |        eval time =   12739.94 ms /   768 tokens (   16.61 ms per token,    60.20 tokens per second)
+2026-12-04 11:08:34.242 [Info] (Process) 26.37.578.941 I slot print_timing: id  0 | task 90345 |       total time =   13033.46 ms /   936 tokens
+2026-12-04 11:08:34.242 [Info] (Process) 26.37.578.942 I slot print_timing: id  0 | task 90345 |    graphs reused =      90366
+2026-12-04 11:08:34.243 [Info] (Process) 26.37.578.942 I slot print_timing: id  0 | task 90345 |   graph reallocs =          0    /     0        (same size) / (changed size)
+2026-12-04 11:08:34.243 [Info] (Process) 26.37.578.988 I slot      release: id  0 | task 90345 | stop processing: n_tokens = 992, truncated = 0
+2026-12-04 11:08:34.243 [Info] (Telemetry) Inference completed: model=user.q15b-q4, tokens=936 (in=168, out=768), ttft=0.29s, tps=60.20
+2026-12-04 11:08:34.245 [Info] (Server) POST /api/v1/chat/completions - 200 OK
+2026-12-04 11:08:34.247 [Info] (Process) 26.37.583.184 I slot       select: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 0.201 (> 0.100 thold), f_keep = 0.057
+2026-12-04 11:08:34.262 [Info] (Process) 26.37.598.336 I slot launch_slot_: id  0 | task 91114 | processing task, is_child = 0
+2026-12-04 11:08:37.593 [Info] (Process) 26.40.929.450 I slot print_timing: id  0 | task 91114 | n_gen =    182, tg =  60.15 t/s, tg_3s =  60.49 t/s
+2026-12-04 11:08:40.602 [Info] (Process) 26.43.938.157 I slot print_timing: id  0 | task 91114 | n_gen =    368, tg =  60.99 t/s, tg_3s =  61.82 t/s
+2026-12-04 11:08:43.611 [Info] (Process) 26.46.947.667 I slot print_timing: id  0 | task 91114 | n_gen =    549, tg =  60.71 t/s, tg_3s =  60.14 t/s
+2026-12-04 11:08:46.616 [Info] (Process) 26.49.952.185 I slot print_timing: id  0 | task 91114 | n_gen =    724, tg =  60.09 t/s, tg_3s =  58.25 t/s
+2026-12-04 11:08:47.381 [Info] (Process) 26.50.717.676 I slot print_timing: id  0 | task 91114 | prompt eval time =     322.11 ms /   227 tokens (    1.42 ms per token,   704.72 tokens per second)
+2026-12-04 11:08:47.381 [Info] (Process) 26.50.717.683 I slot print_timing: id  0 | task 91114 |        eval time =   12797.20 ms /   768 tokens (   16.68 ms per token,    59.93 tokens per second)
+2026-12-04 11:08:47.381 [Info] (Process) 26.50.717.683 I slot print_timing: id  0 | task 91114 |       total time =   13119.31 ms /   995 tokens
+2026-12-04 11:08:47.381 [Info] (Process) 26.50.717.685 I slot print_timing: id  0 | task 91114 |    graphs reused =      91129
+2026-12-04 11:08:47.381 [Info] (Process) 26.50.717.685 I slot print_timing: id  0 | task 91114 |   graph reallocs =          0    /     0        (same size) / (changed size)
+2026-12-04 11:08:47.382 [Info] (Telemetry) Inference completed: model=user.q15b-q4, tokens=995 (in=227, out=768), ttft=0.32s, tps=59.93
+2026-12-04 11:08:47.383 [Info] (Process) 26.50.719.059 I slot      release: id  0 | task 91114 | stop processing: n_tokens = 1051, truncated = 0
+2026-12-04 11:08:47.386 [Info] (Server) POST /api/v1/chat/completions - 200 OK
+2026-12-04 11:08:47.388 [Info] (Process) 26.50.724.725 I slot       select: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 0.236 (> 0.100 thold), f_keep = 0.054
+2026-12-04 11:08:47.404 [Info] (Process) 26.50.741.045 I slot launch_slot_: id  0 | task 91883 | processing task, is_child = 0
+2026-12-04 11:08:50.685 [Info] (Process) 26.54.021.689 I slot print_timing: id  0 | task 91883 | n_gen =    190, tg =  62.72 t/s, tg_3s =  63.06 t/s
+2026-12-04 11:08:53.688 [Info] (Process) 26.57.024.724 I slot print_timing: id  0 | task 91883 | n_gen =    376, tg =  62.33 t/s, tg_3s =  61.94 t/s
+2026-12-04 11:08:56.695 [Info] (Process) 27.00.031.226 I slot print_timing: id  0 | task 91883 | n_gen =    557, tg =  61.62 t/s, tg_3s =  60.20 t/s
+2026-12-04 11:08:59.704 [Info] (Process) 27.03.040.979 I slot print_timing: id  0 | task 91883 | n_gen =    720, tg =  59.76 t/s, tg_3s =  54.16 t/s
+2026-12-04 11:09:00.559 [Info] (Process) 27.03.895.382 I slot print_timing: id  0 | task 91883 | prompt eval time =     267.42 ms /   185 tokens (    1.45 ms per token,   691.81 tokens per second)
+2026-12-04 11:09:00.559 [Info] (Process) 27.03.895.517 I slot print_timing: id  0 | task 91883 |        eval time =   12886.86 ms /   768 tokens (   16.80 ms per token,    59.52 tokens per second)
+2026-12-04 11:09:00.559 [Info] (Process) 27.03.895.567 I slot print_timing: id  0 | task 91883 |       total time =   13154.28 ms /   953 tokens
+2026-12-04 11:09:00.559 [Info] (Process) 27.03.895.628 I slot print_timing: id  0 | task 91883 |    graphs reused =      91892
+2026-12-04 11:09:00.559 [Info] (Process) 27.03.895.669 I slot print_timing: id  0 | task 91883 |   graph reallocs =          0    /     0        (same size) / (changed size)
+2026-12-04 11:09:00.559 [Info] (Process) 27.03.896.052 I slot      release: id  0 | task 91883 | stop processing: n_tokens = 1009, truncated = 0
+2026-12-04 11:09:00.560 [Info] (Telemetry) Inference completed: model=user.q15b-q4, tokens=953 (in=185, out=768), ttft=0.27s, tps=59.52
+2026-12-04 11:09:00.561 [Info] (Server) POST /api/v1/chat/completions - 200 OK
+2026-12-04 11:09:00.565 [Info] (Process) 27.03.901.393 I slot       select: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 0.238 (> 0.100 thold), f_keep = 0.056
+2026-12-04 11:09:00.581 [Info] (Process) 27.03.917.444 I slot launch_slot_: id  0 | task 92652 | processing task, is_child = 0
+2026-12-04 11:09:03.847 [Info] (Process) 27.07.183.213 I slot print_timing: id  0 | task 92652 | n_gen =    189, tg =  62.61 t/s, tg_3s =  62.95 t/s
+2026-12-04 11:09:06.852 [Info] (Process) 27.10.188.357 I slot print_timing: id  0 | task 92652 | n_gen =    372, tg =  61.75 t/s, tg_3s =  60.90 t/s
+2026-12-04 11:09:09.869 [Info] (Process) 27.13.205.235 I slot print_timing: id  0 | task 92652 | n_gen =    555, tg =  61.39 t/s, tg_3s =  60.66 t/s
+2026-12-04 11:09:12.881 [Info] (Process) 27.16.218.145 I slot print_timing: id  0 | task 92652 | n_gen =    731, tg =  60.64 t/s, tg_3s =  58.42 t/s
+2026-12-04 11:09:13.522 [Info] (Process) 27.16.858.641 I slot print_timing: id  0 | task 92652 | prompt eval time =     263.10 ms /   182 tokens (    1.45 ms per token,   691.75 tokens per second)
+2026-12-04 11:09:13.522 [Info] (Process) 27.16.858.755 I slot print_timing: id  0 | task 92652 |        eval time =   12678.03 ms /   768 tokens (   16.53 ms per token,    60.50 tokens per second)
+2026-12-04 11:09:13.522 [Info] (Process) 27.16.858.774 I slot print_timing: id  0 | task 92652 |       total time =   12941.13 ms /   950 tokens
+2026-12-04 11:09:13.522 [Info] (Process) 27.16.858.775 I slot print_timing: id  0 | task 92652 |    graphs reused =      92655
+2026-12-04 11:09:13.522 [Info] (Process) 27.16.858.776 I slot print_timing: id  0 | task 92652 |   graph reallocs =          0    /     0        (same size) / (changed size)
+2026-12-04 11:09:13.522 [Info] (Process) 27.16.858.818 I slot      release: id  0 | task 92652 | stop processing: n_tokens = 1006, truncated = 0
+2026-12-04 11:09:13.523 [Info] (Telemetry) Inference completed: model=user.q15b-q4, tokens=950 (in=182, out=768), ttft=0.26s, tps=60.50
