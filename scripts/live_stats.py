@@ -30,6 +30,7 @@ def main():
     ap.add_argument("--winner", required=True)
     ap.add_argument("--json", required=True); ap.add_argument("--md", required=True)
     ap.add_argument("--extra", default="")
+    ap.add_argument("--exclude", help="JSON {set: [ids]}: rows to leave out in a second table (training rows overlapped them)")
     a = ap.parse_args()
     keys = "abc" if a.c else "ab"
     data = {k: load(getattr(a, k)) for k in keys}
@@ -72,6 +73,20 @@ def main():
         if a.c:
             cells += [f"+{e['c_vs_a']['wrong_to_right']} / -{e['c_vs_a']['right_to_wrong']}", f"{e['c_vs_a']['mcnemar_exact_p']:.3g}"]
         L.append(f"| {cat} | " + " | ".join(cells) + " |")
+    if a.exclude:
+        ex = json.load(open(a.exclude))
+        out["excluding_overlap"] = {}
+        L += ["", "Sensitivity: the same table without the live rows that share a function name or an 8-gram with a training row "
+              "(listed in " + os.path.basename(a.exclude) + "):", "",
+              "| set | n | base | adapter | adapter vs base | p |", "|---|---|---|---|---|---|"]
+        for cat in CATS:
+            ids = [i for i in sorted(i for (c, i) in data["a"] if c == cat) if i not in set(ex.get(cat, []))]
+            lo = {k: sum(bool(data[k][(cat, i)]["ast"]) for i in ids) for k in "ab"}
+            f = flips(data, cat, ids, "a", "b")
+            out["excluding_overlap"][cat] = {"n": len(ids), "base": lo["a"], "adapter": lo["b"], **f}
+            L.append(f"| {cat} | {len(ids)} | {100 * lo['a'] / len(ids):.1f} | {100 * lo['b'] / len(ids):.1f} | "
+                     f"+{f['wrong_to_right']} / -{f['right_to_wrong']} | {f['mcnemar_exact_p']:.3g} |")
+        json.dump(out, open(a.json, "w"), indent=1)
     if a.extra:
         L += ["", a.extra]
     open(a.md, "w").write("\n".join(L) + "\n")

@@ -86,7 +86,7 @@ def main():
         report["by_category"][cat] = {
             "examples": len(rows), "with_shared_function_name": len(name_hit), "with_shared_question_ngram": len(q_hit),
             "with_shared_description_ngram": len(d_hit), "with_any_overlap": len(any_hit),
-            "shared_function_names": sorted(shared_names)[:40], "example_ids_with_overlap": any_hit[:40]}
+            "shared_function_names": sorted(shared_names)[:40], "example_ids_with_overlap": any_hit}
     report["train_rows_with_any_overlap"] = len(bad_rows)
     report["train_row_indexes_with_overlap"] = sorted(bad_rows)[:200]
     json.dump(report, open(a.report, "w"), indent=1)
