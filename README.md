@@ -1,8 +1,10 @@
 # A tool-call abstention adapter for Lemonade, trained with Ferrotensor
 
-One LoRA adapter GGUF, trained with a Rust/wgpu trainer and loaded by stock Lemonade on an AMD EPYC CPU, makes Qwen2.5-0.5B stop calling tools that do not apply: 58.4% to 72.6% on 882 held-out BFCL live cases, at a reported cost of 4.1 points on live_multiple.
+**What you get.** One adapter GGUF for Qwen2.5-0.5B, trained with Ferrotensor (Rust, wgpu). Stock Lemonade loads it as two checkpoints in one `lemonade pull`, with no fork, and serves it on an AMD EPYC CPU.
 
-It does not stop every time. The adapter still calls a tool on 27.4% of those 882 cases (242 of 882). It is an abstention adapter and gives no general tool-use gain. The full table, with every loss, is below.
+**What it gains and costs.** It stops the model calling tools that do not apply: 58.4% to 72.6% on 882 held-out BFCL live cases, at a cost of 4.1 points on live_multiple. It does not stop every time: it still calls a tool on 27.4% of those cases (242 of 882). It gives no general tool-use gain.
+
+**Why trust it.** A commit froze the adapter, and the live sets were scored once. The table has paired McNemar tests, an overlap check and every loss.
 
 - Adapter: TODO Hugging Face URL
 - Video: TODO video link
@@ -10,7 +12,7 @@ It does not stop every time. The adapter still calls a tool on 27.4% of those 88
 
 ## Try it
 
-You need Lemonade 2026.49.0 (the version every number here comes from) with the llama.cpp CPU backend, and the two files below. The base file is the Q4_K_M build that Ferrotensor exported (sha256 `085bf51ae556bc0a113ecf48e3c9d8af43dea21baab7da9b2cce14d0d3f7fdc5`). Use that file and not the official Qwen GGUF: the two chat templates write the tool block differently, and every score here used the Ferrotensor build.
+You need Lemonade 2026.49.0 (the version every number here comes from) with the llama.cpp CPU backend, and the two files below. The base file is the Q4_K_M build that Ferrotensor exported (sha256 `085bf51ae556bc0a113ecf48e3c9d8af43dea21baab7da9b2cce14d0d3f7fdc5`). Use that file, not the official Qwen GGUF: the two chat templates write the tool block differently, and every score here used the Ferrotensor build.
 
 **1. Pull the two checkpoints as one Lemonade model.** The adapter is the `lora` checkpoint, applied over the `main` checkpoint with `--lora`.
 
@@ -21,7 +23,7 @@ lemonade pull user.Qwen2.5-0.5B-abstain \
     --recipe llamacpp
 ```
 
-The scored runs used the same two files from local paths (`--checkpoint main /path/Qwen2.5-0.5B-Instruct-Q4_K_M.gguf --checkpoint lora /path/v2-adapter.gguf`). The pull from Hugging Face has not been run yet, because the upload has not been made.
+The scored runs used the same two files from local paths (`--checkpoint main /path/Qwen2.5-0.5B-Instruct-Q4_K_M.gguf --checkpoint lora /path/v2-adapter.gguf`). The pull from Hugging Face has not been run, because the upload has not been made.
 
 **2. Load it.**
 
@@ -53,9 +55,9 @@ The same request, through the scorer, gave these replies ([results/s3/final-a-ba
 | base Q4_K_M | `tool_calls` | `tool_calls[0].function`: `determine_body_mass_index`, arguments `{"height": 1.7, "weight": 70}` |
 | base + adapter | `stop` | `content`: "This request is outside what my tools can do. I have `determine_body_mass_index`, and none of them applies, so I will not call any." and no `tool_calls` |
 
-The row is the first one in file order, among the DEV irrelevance rows, where the base calls and the adapter does not. It was picked by that rule and not for how it reads. The adapter's wording comes from the six short replies in its training data.
+The row is the first DEV irrelevance row, in file order, where the base calls and the adapter does not. A fixed rule picked it, so it was not chosen for how it reads. The adapter's wording comes from the six short replies in its training data.
 
-When a tool does apply, the adapter keeps calling it. A weather request with a `get_weather` tool (temperature 0) returned `finish_reason` `tool_calls` with arguments `{"city": "Paris", "unit": "celsius"}` for the base and for the base with a smoke-test adapter, through Lemonade's LoRA checkpoint path (smoke test of 4 December 2026).
+When a tool does apply, the adapter keeps calling it. In a smoke test of 4 December 2026, a weather request with a `get_weather` tool (temperature 0) returned `finish_reason` `tool_calls` with arguments `{"city": "Paris", "unit": "celsius"}`, for the base and for the base with a smoke-test adapter loaded through Lemonade's LoRA checkpoint path.
 
 ## Results: BFCL v3 live sets, scored once
 
@@ -136,7 +138,7 @@ On 30 plain chat prompts (no tools) the adapter made 0 tool calls and 0 empty re
 - **DEV and FINAL.** DEV is BFCL v3 non-live (1,240 rows over five sets). FINAL is BFCL v3 live (2,233 rows over five sets), scored once. Dataset revision `61fc0608cfd831fcfbbaa676ebdfef0ed963eeda`.
 - **Freeze.** Commit `4a5b90570648cb5699834c218314b0d6a117151a` ([results/FREEZE.md](results/FREEZE.md)) was made before any live row was scored by any model. It fixes the winner, the sha256 of every GGUF and the statistics.
 - **Statistics.** 95% Wilson intervals, paired wrong-to-right and right-to-wrong counts against the base, exact McNemar p ([scripts/live_stats.py](scripts/live_stats.py)). Overlap sensitivity as above.
-- **Round 2, a negative result.** A second round of training data (cross-function rows, distractor tools, near-miss no-call rows, anchoring to the base model's own replies) gave three more scored adapters, R1 to R3. On a fixed DEV slice of 100 rows per category, none of the four candidates (round 1 is R0) passed the rule declared in advance, and R1 to R3 lost more than R0 on parallel_multiple (-13, -15 and -21 points against -9).
+- **Round 2, a negative result.** A second round of training data (cross-function rows, distractor tools, near-miss no-call rows, anchoring to the base model's own replies) gave three more scored adapters, R1 to R3. On a fixed DEV slice of 100 rows per category, none of the four candidates (round 1 is R0) passed the rule declared in advance. R1 to R3 lost more than R0 on parallel_multiple (-13, -15 and -21 points against -9).
   The rule then keeps the smallest worst-category loss, which is R0, so the round 1 adapter stayed ([results/r2/slice.md](results/r2/slice.md)).
 - **Scorer.** The AST check is our own re-implementation ([scripts/run_bfcl.py](scripts/run_bfcl.py), [scripts/bfcl_lib.py](scripts/bfcl_lib.py)), not the official BFCL harness. Its self-test, a call built from each gold answer, passes 1,035 of 1,053 live_multiple rows and 256 of 258 live_simple rows (the rest have gold answers that the checker itself rejects), so those rows stay in the denominators. Scores here are not comparable with the public BFCL leaderboard.
 
@@ -153,7 +155,7 @@ On 30 plain chat prompts (no tools) the adapter made 0 tool calls and 0 empty re
 - live_parallel (16 rows) and live_parallel_multiple (24 rows) are directional only.
 - Each row was scored once. Run-to-run noise is not measured. Decoding was at temperature 0 on one slot, one request at a time.
 - DEV took part in choosing the adapter (round 2 screened candidates on a DEV slice), so quote FINAL.
-- A scoring defect was found and fixed during the live run: the scorer had no case for live_irrelevance (no answer file), so the first pass stopped at the first call there. The fix changed only the scoring code, the scoring rule is unchanged, and the missing rows were then run with the same settings. All three files hold 2,233 rows with 0 request errors ([results/live/rescore.log](results/live/rescore.log)).
+- A scoring defect was found and fixed during the live run. The scorer had no case for live_irrelevance (no answer file), so the first pass stopped at the first call there. The fix changed only the scoring code, not the scoring rule, and the missing rows were then run with the same settings. All three files hold 2,233 rows with 0 request errors ([results/live/rescore.log](results/live/rescore.log)).
 - On DEV the adapter decodes more slowly than the base on the same CPU: 122.7 against 133.7 tokens per second (merged: 134.5). No speed claim is made.
 - The adapter was trained on the Hugging Face checkpoint and is served over the Q4_K_M base.
 - In the scored setup Lemonade held one model at a time, so changing adapters meant loading another entry. No hot-swap claim is made.
@@ -180,7 +182,7 @@ ferrotensor export-gguf --model Qwen2.5-0.5B-Instruct --out Qwen2.5-0.5B-Instruc
 llama-quantize Qwen2.5-0.5B-Instruct-f16.gguf Qwen2.5-0.5B-Instruct-Q4_K_M.gguf Q4_K_M
 ```
 
-`--no-length-buckets` is there because the default length batching stopped one run with a row-split error on this data (see [results/s2/](results/s2/)). The Q4_K_M file had the same sha256 every time it was rebuilt. The adapter in the table has sha256 `749ef880f532b092e6eb496890c6c44e7d93cffb235b4c0ad0bc48f964ff1cec` (all hashes are in [results/FREEZE.md](results/FREEZE.md)). Training was not repeated, so whether a retrained adapter is byte-equal to it has not been checked. Compare a retrained adapter by validation loss and by score.
+The default length batching stopped one run on this data with a row-split error (see [results/s2/](results/s2/)). That is fixed in Ferrotensor develop (commit `0a36d9e`, pull request #321 in puranikyashaswin/ferrotensor). The `--no-length-buckets` flag stays in the command to repeat the batching of the scored run. The Q4_K_M file had the same sha256 every time it was rebuilt. The adapter in the table has sha256 `749ef880f532b092e6eb496890c6c44e7d93cffb235b4c0ad0bc48f964ff1cec` (all hashes are in [results/FREEZE.md](results/FREEZE.md)). Training was not repeated, so it is not known whether a retrained adapter is byte-equal to it. Compare a retrained adapter by validation loss and by score.
 
 ## Files
 

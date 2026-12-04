@@ -12,7 +12,7 @@ One LoRA adapter GGUF, trained with a Rust/wgpu trainer and loaded by stock Lemo
 
 ## Description (under 200 words)
 
-Lemonade can load a LoRA adapter as a second checkpoint next to a base GGUF. This entry uses that path for a task small models get wrong: knowing when not to call a tool. The adapter was trained with Ferrotensor, a Rust training framework that runs on wgpu, on 1,157 function-calling rows. It loads into stock Lemonade 2026.49.0 over the Qwen2.5-0.5B-Instruct Q4_K_M file, with no fork.
+Lemonade can load a LoRA adapter as a second checkpoint next to a base GGUF. This entry uses that path for a task that small models get wrong: knowing when not to call a tool. The adapter was trained with Ferrotensor, a Rust training framework that runs on wgpu, on 1,157 function-calling rows. It loads into stock Lemonade 2026.49.0 over the Qwen2.5-0.5B-Instruct Q4_K_M file, with no fork.
 
 On 882 held-out BFCL v3 live_irrelevance cases, the share with no tool call goes from 58.4% to 72.6% (p = 8.99e-18). The cost is on live_multiple, where accuracy goes from 41.4% to 37.3% (p = 0.00254). live_simple and the two small parallel sets show no difference we can separate from noise. All numbers come from one frozen run on an AMD EPYC CPU, scored once, with paired tests and a table of every loss. The repository holds the adapter, the data, the raw outputs and a one-command reproduce script. Training ran on an NVIDIA A10G. Nothing was run on an AMD GPU.
 

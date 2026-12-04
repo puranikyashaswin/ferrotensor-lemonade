@@ -14,7 +14,7 @@ Document how to train and load a LoRA adapter
 
 ## PR body
 
-Adds a section to `custom-models.md` that shows how to register a `llamacpp` model with a `lora` checkpoint, how to check that the adapter is applied, and where to get a GGUF adapter. The `lora` checkpoint key exists since PR 4204; this adds the walk-through. Documentation only.
+Adds a section to `custom-models.md` that shows how to register a `llamacpp` model with a `lora` checkpoint, how to check that the adapter is applied, and where to get a GGUF adapter. The `lora` checkpoint key has existed since PR 4204; this adds the walk-through. Documentation only.
 
 How the text was checked: the pull, load and chat-request steps were run on Lemonade 2026.49.0 (llama.cpp b12633 CPU backend) with a GGUF adapter, and the request returned parsed `tool_calls`. The Hugging Face checkpoint form is taken from the existing pull documentation and was not run for this adapter.
 
@@ -86,7 +86,7 @@ To use a different adapter, register another model with its own `lora` checkpoin
 
 #### Example
 
-An adapter made with Ferrotensor for Qwen2.5-0.5B-Instruct (Q4_K_M) makes the model answer in text more often when no tool applies, 58.4% to 72.6% on BFCL v3 live_irrelevance, with a cost on live_multiple (41.4% to 37.3%): TODO link to the entry repository.
+An adapter made with Ferrotensor for Qwen2.5-0.5B-Instruct (Q4_K_M) makes the model answer in text more often when no tool applies, 58.4% to 72.6% on BFCL v3 live_irrelevance, at a cost on live_multiple (41.4% to 37.3%): TODO link to the entry repository.
 
 ## Notes for the maintainers
 

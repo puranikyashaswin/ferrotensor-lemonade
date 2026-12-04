@@ -24,7 +24,7 @@ tags:
 
 A LoRA adapter in GGUF format for Qwen2.5-0.5B-Instruct. It makes the model more likely to answer in plain text when none of the tools in the request applies. Stock Lemonade 2026.49.0 loads it as the `lora` checkpoint over the Q4_K_M base. It was trained with [Ferrotensor](https://github.com/puranikyashaswin/ferrotensor).
 
-On 882 held-out BFCL v3 live_irrelevance cases the model makes no tool call on 72.6% of them with the adapter, against 58.4% without it. The adapter costs 4.1 points on live_multiple (37.3% against 41.4%). The full results, code and raw outputs are in the entry repository: TODO repository link.
+On 882 held-out BFCL v3 live_irrelevance cases the model makes no tool call on 72.6% of them with the adapter, against 58.4% without it. The adapter costs 4.1 points on live_multiple (37.3% against 41.4%). The full results, code and raw outputs are in the entry repository (TODO repository link).
 
 ## Files
 
@@ -33,7 +33,7 @@ On 882 held-out BFCL v3 live_irrelevance cases the model makes no tool call on 7
 | `v2-adapter.gguf` | the adapter (rank 8, alpha 16, q/k/v/o, f32, 4,338,688 bytes) | `749ef880f532b092e6eb496890c6c44e7d93cffb235b4c0ad0bc48f964ff1cec` |
 | `Qwen2.5-0.5B-Instruct-Q4_K_M.gguf` | the base it was scored with (Ferrotensor export, llama.cpp b12633 quantizer) | `085bf51ae556bc0a113ecf48e3c9d8af43dea21baab7da9b2cce14d0d3f7fdc5` |
 
-Use this base file. The official Qwen GGUF writes the tool block of its chat template differently, and every score below was made with this file.
+Use this base file. The official Qwen GGUF writes the tool block of its chat template differently, and every score below used this file.
 
 ## How to use it in Lemonade
 
@@ -57,7 +57,7 @@ Then send a chat request with `tools` to Lemonade's OpenAI API (`/api/v1/chat/co
 
 - Choosing among many tools. On live_multiple (one correct function among several) the adapter is worse than the base.
 - Parallel or multi-call requests. The live sets for these are small (16 and 24 rows) and give no evidence that the adapter helps.
-- Any use that needs every non-applicable request to be refused. The adapter still makes a call on 27.4% of live_irrelevance cases.
+- Any use that needs every request with no fitting tool to be refused. The adapter still makes a call on 27.4% of live_irrelevance cases.
 - Other base models or other quantizations. The adapter was trained on Qwen2.5-0.5B-Instruct and scored over its Q4_K_M build only.
 - Safety filtering. This is not a safety or refusal model.
 
@@ -95,7 +95,7 @@ So the loss is mostly a worse choice of function or arguments (105 of 119). Refu
 - Data: 1,157 rows. 1,007 from NousResearch/hermes-function-calling-v1 (single-turn, tool calls in Qwen2.5's `<tool_call>` format, rows that overlap BFCL v3 non-live sets removed), and 150 no-call rows made from Hermes rows (the user turn of one row with the tool menu of an unrelated row, answered with one of six short plain replies). 159 rows have no call.
 - Method: LoRA, rank 8, alpha 16, on q/k/v/o projections, 3 epochs at learning rate 2e-4, batch 2 with 4 accumulation steps, sequence length 2048, 433 steps. Loss on response tokens only.
 - Hardware: one NVIDIA A10G (24 GB), through Ferrotensor (wgpu), 269 seconds, peak 11,130 MiB.
-- Selection: chosen among three adapters on 55 held-out Hermes rows by a rule fixed before any BFCL row was scored. The gaps were two to three rows of 55, inside noise.
+- Selection: one of three adapters, chosen on 55 held-out Hermes rows by a rule fixed before any BFCL row was scored. The gaps were two to three rows of 55, inside noise.
 - Exact commands: see the Reproduce section of the entry repository.
 
 ## Limitations
