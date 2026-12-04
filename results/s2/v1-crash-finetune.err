@@ -1,0 +1,68 @@
+[2026-12-04T11:34:28Z WARN  tokenizers::tokenizer::serialization] Warning: Token '<|endoftext|>' was expected to have ID '151643' but was given ID 'None'
+[2026-12-04T11:34:28Z WARN  tokenizers::tokenizer::serialization] Warning: Token '<|im_start|>' was expected to have ID '151644' but was given ID 'None'
+[2026-12-04T11:34:28Z WARN  tokenizers::tokenizer::serialization] Warning: Token '<|im_end|>' was expected to have ID '151645' but was given ID 'None'
+[2026-12-04T11:34:28Z WARN  tokenizers::tokenizer::serialization] Warning: Token '<|object_ref_start|>' was expected to have ID '151646' but was given ID 'None'
+[2026-12-04T11:34:28Z WARN  tokenizers::tokenizer::serialization] Warning: Token '<|object_ref_end|>' was expected to have ID '151647' but was given ID 'None'
+[2026-12-04T11:34:28Z WARN  tokenizers::tokenizer::serialization] Warning: Token '<|box_start|>' was expected to have ID '151648' but was given ID 'None'
+[2026-12-04T11:34:28Z WARN  tokenizers::tokenizer::serialization] Warning: Token '<|box_end|>' was expected to have ID '151649' but was given ID 'None'
+[2026-12-04T11:34:28Z WARN  tokenizers::tokenizer::serialization] Warning: Token '<|quad_start|>' was expected to have ID '151650' but was given ID 'None'
+[2026-12-04T11:34:28Z WARN  tokenizers::tokenizer::serialization] Warning: Token '<|quad_end|>' was expected to have ID '151651' but was given ID 'None'
+[2026-12-04T11:34:28Z WARN  tokenizers::tokenizer::serialization] Warning: Token '<|vision_start|>' was expected to have ID '151652' but was given ID 'None'
+[2026-12-04T11:34:28Z WARN  tokenizers::tokenizer::serialization] Warning: Token '<|vision_end|>' was expected to have ID '151653' but was given ID 'None'
+[2026-12-04T11:34:28Z WARN  tokenizers::tokenizer::serialization] Warning: Token '<|vision_pad|>' was expected to have ID '151654' but was given ID 'None'
+[2026-12-04T11:34:28Z WARN  tokenizers::tokenizer::serialization] Warning: Token '<|image_pad|>' was expected to have ID '151655' but was given ID 'None'
+[2026-12-04T11:34:28Z WARN  tokenizers::tokenizer::serialization] Warning: Token '<|video_pad|>' was expected to have ID '151656' but was given ID 'None'
+[2026-12-04T11:34:28Z WARN  tokenizers::tokenizer::serialization] Warning: Token '<tool_call>' was expected to have ID '151657' but was given ID 'None'
+[2026-12-04T11:34:28Z WARN  tokenizers::tokenizer::serialization] Warning: Token '</tool_call>' was expected to have ID '151658' but was given ID 'None'
+[2026-12-04T11:34:28Z WARN  tokenizers::tokenizer::serialization] Warning: Token '<|fim_prefix|>' was expected to have ID '151659' but was given ID 'None'
+[2026-12-04T11:34:28Z WARN  tokenizers::tokenizer::serialization] Warning: Token '<|fim_middle|>' was expected to have ID '151660' but was given ID 'None'
+[2026-12-04T11:34:28Z WARN  tokenizers::tokenizer::serialization] Warning: Token '<|fim_suffix|>' was expected to have ID '151661' but was given ID 'None'
+[2026-12-04T11:34:28Z WARN  tokenizers::tokenizer::serialization] Warning: Token '<|fim_pad|>' was expected to have ID '151662' but was given ID 'None'
+[2026-12-04T11:34:28Z WARN  tokenizers::tokenizer::serialization] Warning: Token '<|repo_name|>' was expected to have ID '151663' but was given ID 'None'
+[2026-12-04T11:34:28Z WARN  tokenizers::tokenizer::serialization] Warning: Token '<|file_sep|>' was expected to have ID '151664' but was given ID 'None'
+adapter   NVIDIA A10G (DiscreteGpu, Vulkan)
+budget    23028 MiB (measured: memory.total from nvidia-smi (the smallest GPU listed))
+model     /home/ubuntu/models/Qwen2.5-0.5B-Instruct (494.0M parameters)
+plan      batch 2, seq 2048, rank 8, f16 weights, no checkpointing (fits)
+estimate  13459 MiB peak: weights 1202, adapters 17, activations 9616, logits 1024, overhead 1600; a plan keeps 15% of the budget free
+command   ferrotensor train --model /home/ubuntu/models/Qwen2.5-0.5B-Instruct --data train.jsonl --batch-size 2 --grad-accum 4 --seq-len 2048 --lora-rank 8
+note: memory is estimated for 1542 rows per sequence, the 99th percentile of the 1157 tokenized examples, not for --seq-len 2048; a batch of the longest sequences (1743 rows each) is estimated at 14713 MiB and has to fit the budget without the margin
+note: the estimate is fitted to 24 measured peaks (SmolLM2 135M, 360M and 1.7B, Qwen2.5-0.5B, f16 weights, 8 sequences per step, an A10G and a T4); it is at most 4.6% below them, at most 12% above the 250-step and single-pass peaks, and up to 35% above the shorter runs that accumulate passes, which have not reached their peak; a head with more than 1 GiB of logits and gradient runs in chunks of 512 rows, and the logits are counted at the most rows it can form whole, which no run has measured
+note: replace train.jsonl in the train command with your dataset
+finetune: --batch-size 2 (plan), --grad-accum 4 (plan), --seq-len 2048 (user), --checkpoint-blocks off (plan), f16 weights (default)
+[2026-12-04T11:34:32Z WARN  tokenizers::tokenizer::serialization] Warning: Token '<|endoftext|>' was expected to have ID '151643' but was given ID 'None'
+[2026-12-04T11:34:32Z WARN  tokenizers::tokenizer::serialization] Warning: Token '<|im_start|>' was expected to have ID '151644' but was given ID 'None'
+[2026-12-04T11:34:32Z WARN  tokenizers::tokenizer::serialization] Warning: Token '<|im_end|>' was expected to have ID '151645' but was given ID 'None'
+[2026-12-04T11:34:32Z WARN  tokenizers::tokenizer::serialization] Warning: Token '<|object_ref_start|>' was expected to have ID '151646' but was given ID 'None'
+[2026-12-04T11:34:32Z WARN  tokenizers::tokenizer::serialization] Warning: Token '<|object_ref_end|>' was expected to have ID '151647' but was given ID 'None'
+[2026-12-04T11:34:32Z WARN  tokenizers::tokenizer::serialization] Warning: Token '<|box_start|>' was expected to have ID '151648' but was given ID 'None'
+[2026-12-04T11:34:32Z WARN  tokenizers::tokenizer::serialization] Warning: Token '<|box_end|>' was expected to have ID '151649' but was given ID 'None'
+[2026-12-04T11:34:32Z WARN  tokenizers::tokenizer::serialization] Warning: Token '<|quad_start|>' was expected to have ID '151650' but was given ID 'None'
+[2026-12-04T11:34:32Z WARN  tokenizers::tokenizer::serialization] Warning: Token '<|quad_end|>' was expected to have ID '151651' but was given ID 'None'
+[2026-12-04T11:34:32Z WARN  tokenizers::tokenizer::serialization] Warning: Token '<|vision_start|>' was expected to have ID '151652' but was given ID 'None'
+[2026-12-04T11:34:32Z WARN  tokenizers::tokenizer::serialization] Warning: Token '<|vision_end|>' was expected to have ID '151653' but was given ID 'None'
+[2026-12-04T11:34:32Z WARN  tokenizers::tokenizer::serialization] Warning: Token '<|vision_pad|>' was expected to have ID '151654' but was given ID 'None'
+[2026-12-04T11:34:32Z WARN  tokenizers::tokenizer::serialization] Warning: Token '<|image_pad|>' was expected to have ID '151655' but was given ID 'None'
+[2026-12-04T11:34:32Z WARN  tokenizers::tokenizer::serialization] Warning: Token '<|video_pad|>' was expected to have ID '151656' but was given ID 'None'
+[2026-12-04T11:34:32Z WARN  tokenizers::tokenizer::serialization] Warning: Token '<tool_call>' was expected to have ID '151657' but was given ID 'None'
+[2026-12-04T11:34:32Z WARN  tokenizers::tokenizer::serialization] Warning: Token '</tool_call>' was expected to have ID '151658' but was given ID 'None'
+[2026-12-04T11:34:32Z WARN  tokenizers::tokenizer::serialization] Warning: Token '<|fim_prefix|>' was expected to have ID '151659' but was given ID 'None'
+[2026-12-04T11:34:32Z WARN  tokenizers::tokenizer::serialization] Warning: Token '<|fim_middle|>' was expected to have ID '151660' but was given ID 'None'
+[2026-12-04T11:34:32Z WARN  tokenizers::tokenizer::serialization] Warning: Token '<|fim_suffix|>' was expected to have ID '151661' but was given ID 'None'
+[2026-12-04T11:34:32Z WARN  tokenizers::tokenizer::serialization] Warning: Token '<|fim_pad|>' was expected to have ID '151662' but was given ID 'None'
+[2026-12-04T11:34:32Z WARN  tokenizers::tokenizer::serialization] Warning: Token '<|repo_name|>' was expected to have ID '151663' but was given ID 'None'
+[2026-12-04T11:34:32Z WARN  tokenizers::tokenizer::serialization] Warning: Token '<|file_sep|>' was expected to have ID '151664' but was given ID 'None'
+device: NVIDIA A10G (Vulkan)
+model:  /home/ubuntu/models/Qwen2.5-0.5B-Instruct (24 layers, hidden 896, vocab 151936)
+matmuls: f16 cooperative matrices (FERROTENSOR_EXPERIMENTAL=0 turns them off), dynamic loss scaling on
+data:   1157 examples (sft task), 120414 supervised tokens, seq-len 2048
+train:  lora (1081344 trainable params), lr 0.0002 warmup 10 cosine, 145 steps x 8 sequences
+eval before: loss 0.0727 ppl 1.075 (7168 tokens)
+  step |   loss | grad norm |       lr | tok/s | s/step
+    10 | 0.2637 |     1.463 |  2.00e-4 |   720 |   1.17
+    20 | 0.1760 |     1.101 |  1.98e-4 |  1291 |   0.56
+    30 | 0.1293 |     0.664 |  1.90e-4 |  1421 |   0.53
+    40 | 0.1810 |     0.543 |  1.79e-4 |  1493 |   0.60
+    50 | 0.1211 |     0.625 |  1.64e-4 |  1322 |   0.68
+    60 | 0.0665 |     0.977 |  1.46e-4 |   741 |   1.21
+    70 | 0.0501 |     0.296 |  1.26e-4 |   854 |   0.97

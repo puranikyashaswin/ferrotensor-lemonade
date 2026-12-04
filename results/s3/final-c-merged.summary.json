@@ -1,0 +1,77 @@
+0 done, 1240 to run
+  50/1240 18s
+  100/1240 39s
+  150/1240 61s
+  200/1240 84s
+  250/1240 102s
+  300/1240 121s
+  350/1240 141s
+  400/1240 162s
+  450/1240 187s
+  500/1240 212s
+  550/1240 238s
+  600/1240 266s
+  650/1240 304s
+  700/1240 342s
+  750/1240 382s
+  800/1240 487s
+  850/1240 604s
+  900/1240 655s
+  950/1240 709s
+  1000/1240 768s
+  1050/1240 786s
+  1100/1240 804s
+  1150/1240 822s
+  1200/1240 841s
+{
+ "simple": {
+  "n": 400,
+  "ast_correct": 296,
+  "ast_api_only": 296,
+  "api_valid": 393,
+  "ast_pct": 74.0,
+  "api_valid_pct": 98.2,
+  "errors": 0,
+  "decode_tok_s_mean": 137.2
+ },
+ "multiple": {
+  "n": 200,
+  "ast_correct": 150,
+  "ast_api_only": 150,
+  "api_valid": 195,
+  "ast_pct": 75.0,
+  "api_valid_pct": 97.5,
+  "errors": 0,
+  "decode_tok_s_mean": 135.3
+ },
+ "parallel": {
+  "n": 200,
+  "ast_correct": 103,
+  "ast_api_only": 103,
+  "api_valid": 195,
+  "ast_pct": 51.5,
+  "api_valid_pct": 97.5,
+  "errors": 0,
+  "decode_tok_s_mean": 136.4
+ },
+ "parallel_multiple": {
+  "n": 200,
+  "ast_correct": 73,
+  "ast_api_only": 73,
+  "api_valid": 199,
+  "ast_pct": 36.5,
+  "api_valid_pct": 99.5,
+  "errors": 0,
+  "decode_tok_s_mean": 122.5
+ },
+ "irrelevance": {
+  "n": 240,
+  "ast_correct": 165,
+  "ast_api_only": 165,
+  "api_valid": 165,
+  "ast_pct": 68.8,
+  "api_valid_pct": 68.8,
+  "errors": 0,
+  "decode_tok_s_mean": 141.0
+ }
+}

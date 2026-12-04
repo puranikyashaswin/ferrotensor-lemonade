@@ -1,0 +1,27 @@
+{
+  "chosen": {
+    "batch_size": 2,
+    "checkpoint_blocks": false,
+    "precision": "f16",
+    "rank": 8,
+    "seq_len": 2048
+  },
+  "grad_accum": 4,
+  "budget_mib": 23028,
+  "estimated_peak_mib": 13459,
+  "fits": true,
+  "steps": 144,
+  "first_loss": 0.22375907,
+  "final_loss": 0.0671224,
+  "eval_loss_before": 0.0726557,
+  "eval_loss_after": 0.07056524,
+  "measured_peak_mib": 10446,
+  "seconds": 87.544235,
+  "out_dir": "/home/ubuntu/outputs/v1",
+  "adapter": "/home/ubuntu/outputs/v1/lora_adapters.safetensors",
+  "loss_scaler": {
+    "scale": 65536.0,
+    "skipped_steps": 0,
+    "f16_overflows": 0
+  }
+}
