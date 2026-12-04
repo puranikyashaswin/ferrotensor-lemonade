@@ -1,0 +1,64 @@
+== live-a start 2026-12-04T17:21:30Z
+Model pulled successfully: user.r2live-a
+Model loaded successfully!
+ubuntu 35410 157 1.3 1757316 881728 ? Sl 17:21 0:00 /home/ubuntu/lem/cache/bin/llamacpp/cpu/llama-server -m /home/ubuntu/gguf/Qwen2.5-0.5B-Instruct-Q4_K_M.gguf --ctx-size 32768 --port 8001 --jinja --metrics --parallel 1
+Traceback (most recent call last):
+  File "/home/ubuntu/scripts/run_bfcl.py", line 195, in <module>
+    main()
+  File "/home/ubuntu/scripts/run_bfcl.py", line 185, in main
+    for i, rec in enumerate(ex.map(work, jobs), 1):
+  File "/usr/lib/python3.12/concurrent/futures/_base.py", line 619, in result_iterator
+    yield _result_or_cancel(fs.pop())
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/_base.py", line 317, in _result_or_cancel
+    return fut.result(timeout)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/_base.py", line 456, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/usr/lib/python3.12/concurrent/futures/thread.py", line 58, in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/scripts/run_bfcl.py", line 181, in work
+    return score_record(rec, row, gt)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/scripts/run_bfcl.py", line 64, in score_record
+    rec["ast"], rec["reason"] = B.check_answerable(calls, docs, gt[rec["id"]]) if calls else (False, "no_call")
+                                                                ~~^^^^^^^^^^^
+KeyError: 'live_irrelevance_0-0-0'
+== live-a done 2026-12-04T17:35:33Z
+Model unloaded successfully!
+== live-b start 2026-12-04T17:35:35Z
+Model pulled successfully: user.r2live-b
+Model loaded successfully!
+ubuntu 36938 166 1.3 1772072 883424 ? Sl 17:35 0:01 /home/ubuntu/lem/cache/bin/llamacpp/cpu/llama-server -m /home/ubuntu/gguf/Qwen2.5-0.5B-Instruct-Q4_K_M.gguf --ctx-size 32768 --port 8001 --jinja --metrics --lora /home/ubuntu/gguf/v2-adapter.gguf --parallel 1
+Traceback (most recent call last):
+  File "/home/ubuntu/scripts/run_bfcl.py", line 195, in <module>
+    main()
+  File "/home/ubuntu/scripts/run_bfcl.py", line 185, in main
+    for i, rec in enumerate(ex.map(work, jobs), 1):
+  File "/usr/lib/python3.12/concurrent/futures/_base.py", line 619, in result_iterator
+    yield _result_or_cancel(fs.pop())
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/_base.py", line 317, in _result_or_cancel
+    return fut.result(timeout)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/_base.py", line 456, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/usr/lib/python3.12/concurrent/futures/thread.py", line 58, in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/scripts/run_bfcl.py", line 181, in work
+    return score_record(rec, row, gt)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/scripts/run_bfcl.py", line 64, in score_record
+    rec["ast"], rec["reason"] = B.check_answerable(calls, docs, gt[rec["id"]]) if calls else (False, "no_call")
+                                                                ~~^^^^^^^^^^^
+KeyError: 'live_irrelevance_61-2-49'
+== live-b done 2026-12-04T17:50:22Z
+Model unloaded successfully!

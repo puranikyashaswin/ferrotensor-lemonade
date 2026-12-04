@@ -53,7 +53,7 @@ def score_record(rec, row, gt):
     calls = api_calls or text_calls
     rec["api_calls"] = len(api_calls)
     rec["text_calls"] = len(text_calls)
-    if rec["cat"] == "irrelevance":
+    if rec["cat"] in ("irrelevance", "live_irrelevance"):   # live_irrelevance has no answer file: a call is the error
         rec["ast"] = len(calls) == 0
         rec["ast_api"] = len(api_calls) == 0
         rec["api_valid"] = len(api_calls) == 0           # nothing parsed is the right answer here
