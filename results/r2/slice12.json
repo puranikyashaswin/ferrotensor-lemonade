@@ -1,0 +1,78 @@
+{
+ "n": {
+  "simple": 100,
+  "multiple": 100,
+  "parallel": 100,
+  "parallel_multiple": 100,
+  "irrelevance": 100
+ },
+ "base": {
+  "simple": 84.0,
+  "multiple": 72.0,
+  "parallel": 39.0,
+  "parallel_multiple": 46.0,
+  "irrelevance": 64.0
+ },
+ "cands": {
+  "R0": {
+   "pct": {
+    "simple": 82.0,
+    "multiple": 68.0,
+    "parallel": 51.0,
+    "parallel_multiple": 37.0,
+    "irrelevance": 79.0
+   },
+   "gain": {
+    "simple": -2.0,
+    "multiple": -4.0,
+    "parallel": 12.0,
+    "parallel_multiple": -9.0,
+    "irrelevance": 15.0
+   },
+   "mean_gain": 2.4,
+   "worst_loss": 9.0,
+   "eligible": false
+  },
+  "R1": {
+   "pct": {
+    "simple": 79.0,
+    "multiple": 72.0,
+    "parallel": 41.0,
+    "parallel_multiple": 33.0,
+    "irrelevance": 83.0
+   },
+   "gain": {
+    "simple": -5.0,
+    "multiple": 0.0,
+    "parallel": 2.0,
+    "parallel_multiple": -13.0,
+    "irrelevance": 19.0
+   },
+   "mean_gain": 0.6,
+   "worst_loss": 13.0,
+   "eligible": false
+  },
+  "R2": {
+   "pct": {
+    "simple": 78.0,
+    "multiple": 74.0,
+    "parallel": 44.0,
+    "parallel_multiple": 31.0,
+    "irrelevance": 80.0
+   },
+   "gain": {
+    "simple": -6.0,
+    "multiple": 2.0,
+    "parallel": 5.0,
+    "parallel_multiple": -15.0,
+    "irrelevance": 16.0
+   },
+   "mean_gain": 0.4,
+   "worst_loss": 15.0,
+   "eligible": false
+  }
+ },
+ "eligible": [],
+ "winner": "R0",
+ "reason": "none eligible; smallest worst-category loss (trade-off reported)"
+}

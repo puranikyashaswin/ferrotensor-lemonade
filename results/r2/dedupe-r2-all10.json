@@ -1,0 +1,99 @@
+{
+ "train_rows": 1146,
+ "hermes_function_names": 1957,
+ "n": 8,
+ "by_category": {
+  "simple": {
+   "examples": 400,
+   "with_shared_function_name": 0,
+   "with_shared_question_ngram": 0,
+   "with_shared_description_ngram": 0,
+   "with_any_overlap": 0,
+   "shared_function_names": [],
+   "example_ids_with_overlap": []
+  },
+  "multiple": {
+   "examples": 200,
+   "with_shared_function_name": 0,
+   "with_shared_question_ngram": 0,
+   "with_shared_description_ngram": 0,
+   "with_any_overlap": 0,
+   "shared_function_names": [],
+   "example_ids_with_overlap": []
+  },
+  "parallel": {
+   "examples": 200,
+   "with_shared_function_name": 0,
+   "with_shared_question_ngram": 0,
+   "with_shared_description_ngram": 0,
+   "with_any_overlap": 0,
+   "shared_function_names": [],
+   "example_ids_with_overlap": []
+  },
+  "parallel_multiple": {
+   "examples": 200,
+   "with_shared_function_name": 0,
+   "with_shared_question_ngram": 0,
+   "with_shared_description_ngram": 0,
+   "with_any_overlap": 0,
+   "shared_function_names": [],
+   "example_ids_with_overlap": []
+  },
+  "irrelevance": {
+   "examples": 240,
+   "with_shared_function_name": 0,
+   "with_shared_question_ngram": 0,
+   "with_shared_description_ngram": 0,
+   "with_any_overlap": 0,
+   "shared_function_names": [],
+   "example_ids_with_overlap": []
+  },
+  "live_simple": {
+   "examples": 258,
+   "with_shared_function_name": 0,
+   "with_shared_question_ngram": 0,
+   "with_shared_description_ngram": 0,
+   "with_any_overlap": 0,
+   "shared_function_names": [],
+   "example_ids_with_overlap": []
+  },
+  "live_multiple": {
+   "examples": 1053,
+   "with_shared_function_name": 0,
+   "with_shared_question_ngram": 0,
+   "with_shared_description_ngram": 0,
+   "with_any_overlap": 0,
+   "shared_function_names": [],
+   "example_ids_with_overlap": []
+  },
+  "live_parallel": {
+   "examples": 16,
+   "with_shared_function_name": 0,
+   "with_shared_question_ngram": 0,
+   "with_shared_description_ngram": 0,
+   "with_any_overlap": 0,
+   "shared_function_names": [],
+   "example_ids_with_overlap": []
+  },
+  "live_parallel_multiple": {
+   "examples": 24,
+   "with_shared_function_name": 0,
+   "with_shared_question_ngram": 0,
+   "with_shared_description_ngram": 0,
+   "with_any_overlap": 0,
+   "shared_function_names": [],
+   "example_ids_with_overlap": []
+  },
+  "live_irrelevance": {
+   "examples": 882,
+   "with_shared_function_name": 0,
+   "with_shared_question_ngram": 0,
+   "with_shared_description_ngram": 0,
+   "with_any_overlap": 0,
+   "shared_function_names": [],
+   "example_ids_with_overlap": []
+  }
+ },
+ "train_rows_with_any_overlap": 0,
+ "train_row_indexes_with_overlap": []
+}

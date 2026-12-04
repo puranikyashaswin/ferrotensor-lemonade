@@ -1,0 +1,18 @@
+{
+ "anchored_augmented": 188,
+ "single_tried": 439,
+ "rows": 1146,
+ "anchored_source_menu": 15,
+ "anchored_total": 203,
+ "fail_reasons": {
+  "not_one_block": 221,
+  "wrong_name": 26,
+  "unparsable": 20,
+  "value:features": 8,
+  "value:metrics": 5,
+  "value:model": 4,
+  "value:output_format": 3,
+  "value:pickup_time": 2
+ },
+ "anchored_text_differs_from_gold": 17
+}

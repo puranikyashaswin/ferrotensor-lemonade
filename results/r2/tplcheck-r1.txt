@@ -1,0 +1,12 @@
+{
+ "rows": 1146,
+ "apply_template_equal_to_training_text": 1146,
+ "different": 0,
+ "first_difference": null,
+ "chat_completions_prompt_tokens_equal": 40,
+ "chat_completions_prompt_tokens_different": 0,
+ "tokens_max": 1858,
+ "tokens_mean": 1055.7,
+ "rows_over_2048": 0,
+ "over_indexes": []
+}
