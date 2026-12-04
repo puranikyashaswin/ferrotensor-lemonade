@@ -1,0 +1,68 @@
+$ bash scripts/reproduce.sh v2-adapter.gguf
+
+== 1/7 build tools (apt)
+Ubuntu 24.04.5 LTS, AMD EPYC 9R14, 4 vCPU
+
+== 2/7 Lemonade 2026.49.0 and its llama.cpp b12633 CPU backend
+sha256 ok  lemonade-embeddable-2026.49.0-ubuntu-x64.tar.gz  3612addafe3e5dcb2dabb477876897cbb4bb27c4d375208333c8dba1859c51e3
+lemonade version 2026.49.0
+Installing backend: llamacpp:cpu
+[1/1] llama-b12633-bin-ubuntu-x64.tar.gz
+
+Backend installed successfully: llamacpp:cpu
+
+== 3/7 base GGUF: rebuild Qwen2.5-0.5B-Instruct Q4_K_M
+sha256 ok  Qwen2.5-0.5B-Instruct model.safetensors (rev 7ae55760)  fdf756fa7fcbe7404d5c60e26bff1a0c8b8aa1f72ced49e7dd0210fe288fb7fe
+   Compiling ferrotensor-cli v0.7.3 (/home/ubuntu/ferrotensor-lemonade-repro/ferrotensor/ferrotensor-cli)
+    Finished `release` profile [optimized] target(s) in 1m 13s
+sha256 ok  base Qwen2.5-0.5B-Instruct-Q4_K_M.gguf (frozen base, rebuilt)  085bf51ae556bc0a113ecf48e3c9d8af43dea21baab7da9b2cce14d0d3f7fdc5
+
+== 4/7 adapter GGUF
+sha256 ok  adapter v2-adapter.gguf (round 1 V2, frozen R0)  749ef880f532b092e6eb496890c6c44e7d93cffb235b4c0ad0bc48f964ff1cec
+
+== 5/7 pull base and base+adapter into Lemonade
+$ lemonade pull user.repro-base \
+    --checkpoint main /home/ubuntu/ferrotensor-lemonade-repro/gguf/Qwen2.5-0.5B-Instruct-Q4_K_M.gguf \
+    --recipe llamacpp
+Pulling model: user.repro-base
+
+Model pulled successfully: user.repro-base
+$ lemonade pull user.repro-lora \
+    --checkpoint main /home/ubuntu/ferrotensor-lemonade-repro/gguf/Qwen2.5-0.5B-Instruct-Q4_K_M.gguf \
+    --checkpoint lora /home/ubuntu/ferrotensor-lemonade-repro/gguf/v2-adapter.gguf \
+    --recipe llamacpp
+Pulling model: user.repro-lora
+
+Model pulled successfully: user.repro-lora
+
+== 6/7 fixed prompts (BFCL v3 non-live DEV rows), temperature 0, seed 0
+
+-- base: user.repro-base
+   Q1 What is the equivalent of $20 in British Pounds?
+      tools: weather_in_location
+      base    -> TOOL CALL  weather_in_location({"location": "London", "unit": "C"})
+   Q2 Calculate the factorial of the number 5
+      tools: math.factorial
+      base    -> TOOL CALL  math.factorial({"number": 5})
+
+-- adapter: user.repro-lora
+   Q1 What is the equivalent of $20 in British Pounds?
+      tools: weather_in_location
+      adapter -> PLAIN TEXT None of the tools I have fits this request, so I am not calling any. The ...
+   Q2 Calculate the factorial of the number 5
+      tools: math.factorial
+      adapter -> TOOL CALL  math.factorial({"number": 5})
+
+== 7/7 result
+PASS  Q1 irrelevance (irrelevance_233): base calls a tool, adapter answers in plain text
+PASS  Q2 simple (simple_97): both call the right tool
+
+== versions and hashes
+lemonade      lemonade version 2026.49.0
+llama.cpp     b12633 CPU (version: 1.0.0-dev (build 12633, commit 9c10c94e1))
+ferrotensor   0a36d9ebe653 (builds the base GGUF only)
+base GGUF     085bf51ae556bc0a113ecf48e3c9d8af43dea21baab7da9b2cce14d0d3f7fdc5  Qwen2.5-0.5B-Instruct-Q4_K_M.gguf (397807488 bytes)
+adapter GGUF  749ef880f532b092e6eb496890c6c44e7d93cffb235b4c0ad0bc48f964ff1cec  v2-adapter.gguf (4338688 bytes)
+
+ALL PASS (2 of 2 prompts)
+exit code: 0

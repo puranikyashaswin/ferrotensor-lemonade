@@ -1,0 +1,52 @@
+1
+00:00:00,000 --> 00:00:03,000
+A small model gets a tool menu with one tool: weather.
+
+2
+00:00:03,000 --> 00:00:08,000
+Qwen2.5-0.5B, 4-bit, served by stock Lemonade.
+
+3
+00:00:08,000 --> 00:00:13,000
+It calls the weather tool for a money question.
+
+4
+00:00:13,000 --> 00:00:20,000
+One Lemonade command. Two checkpoints:
+
+5
+00:00:20,000 --> 00:00:26,000
+the base GGUF and a 4 MB adapter.
+
+6
+00:00:26,000 --> 00:00:31,000
+Same request, same menu, now with the adapter.
+
+7
+00:00:31,000 --> 00:00:38,000
+It answers in plain text. No tool fits.
+
+8
+00:00:38,000 --> 00:00:47,000
+A request that fits a tool still gets its call: factorial of 5.
+
+9
+00:00:47,000 --> 00:00:52,000
+Measured on held-out BFCL live rows.
+
+10
+00:00:52,000 --> 00:01:01,000
+Irrelevance 58.4 to 72.6. live_multiple 41.4 to 37.3. The trade is real.
+
+11
+00:01:01,000 --> 00:01:05,000
+One command on a clean Ubuntu box: bash scripts/reproduce.sh
+
+12
+00:01:05,000 --> 00:01:10,000
+Trained with Ferrotensor on an NVIDIA A10G, served by Lemonade on an AMD EPYC CPU.
+
+13
+00:01:10,000 --> 00:01:15,000
+The same question. No tool call.
+
