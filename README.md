@@ -46,7 +46,7 @@ lemonade pull user.Qwen2.5-0.5B-abstain \
     --recipe llamacpp
 ```
 
-The scored runs used the same two files from local paths (`--checkpoint main /path/Qwen2.5-0.5B-Instruct-Q4_K_M.gguf --checkpoint lora /path/v2-adapter.gguf`). The pull from Hugging Face has not been run, because the upload has not been made.
+The scored runs used the same two files from local paths (`--checkpoint main /path/Qwen2.5-0.5B-Instruct-Q4_K_M.gguf --checkpoint lora /path/v2-adapter.gguf`). On 5 December 2026 the three commands of this section were run as written on a fresh Ubuntu 24.04 box (AWS m7a.xlarge, AMD EPYC 9R14, 4 vCPU), with no Hugging Face login or token. The pull fetched the two files (379.4 MB and 4.1 MB), and their sha256 values equal the freeze: base `085bf51a...fdc5`, adapter `749ef880...1cec`. The reply in step 3 is the adapter row of the table below ([log](results/final-box/hf-stranger-pull.txt)). On the same box, `bash scripts/reproduce.sh` with no argument takes the adapter from Hugging Face, rebuilds the base and ends with ALL PASS, 2 of 2 prompts ([log](results/final-box/reproduce-default.log)).
 
 **2. Load it.**
 
@@ -81,6 +81,37 @@ The same request, through the scorer, gave these replies ([results/s3/final-a-ba
 The row is the first DEV irrelevance row, in file order, where the base calls and the adapter does not. A fixed rule picked it, so it was not chosen for how it reads. The adapter's wording comes from the six short replies in its training data.
 
 When a tool does apply, the adapter keeps calling it. The clean-box run of the shipped, hash-checked adapter ([video/reproduce-log.txt](video/reproduce-log.txt)) sent Q2, "Calculate the factorial of the number 5". The base and the adapter both called `math.factorial({"number": 5})`, and the check printed PASS. On the frozen live_simple set (counts in [results/live-multiple-flips.md](results/live-multiple-flips.md)), the adapter makes no call on 39 of 258 rows and the base on 8. So the adapter calls a tool on 219 rows against 250 for the base (see [Does it just call less?](#does-it-just-call-less)).
+
+## Two adapters over one base
+
+Lemonade's `lora` checkpoint lets several model entries share one base file. A merged file cannot do that: each merged model is a full copy of the base. This was run on the same fresh box (AWS m7a.xlarge, AMD EPYC 9R14, 4 vCPU, Ubuntu 24.04, Lemonade 2026.49.0, llama.cpp b12633 CPU). The three entries use the same `main` file, `Qwen2.5-0.5B-Instruct-Q4_K_M.gguf` (397,807,488 bytes, sha256 `085bf51a...fdc5`), from local paths.
+
+```bash
+lemonade pull user.swap-base --checkpoint main BASE --recipe llamacpp
+lemonade pull user.swap-v2   --checkpoint main BASE --checkpoint lora v2-adapter.gguf --recipe llamacpp
+lemonade pull user.swap-v1   --checkpoint main BASE --checkpoint lora v1-adapter.gguf --recipe llamacpp
+```
+
+`v2-adapter.gguf` is the shipped, frozen adapter (sha256 `749ef880...1cec`). `v1-adapter.gguf` is an earlier variant of round 1 (sha256 `592a7e64...8875`). It is shown only to demonstrate switching and was not scored on the live sets. Each adapter file is 4,338,688 bytes.
+
+| | base alone | base + v2 (shipped) | base + v1 (earlier variant) |
+|---|---|---|---|
+| entry | `user.swap-base` | `user.swap-v2` | `user.swap-v1` |
+| `lemonade list` size | 0.37 GB | 0.38 GB | 0.38 GB |
+| `lemonade load`, 3 runs (s) | 0.838, 0.816, 0.815 | 0.829, 0.828, 0.817 | 0.810, 0.815, 0.845 |
+| `lemonade load`, median (s) | 0.816 | 0.828 | 0.815 |
+| currency question, tool `weather_in_location` | calls `weather_in_location({"location": "London", "unit": "C"})` | plain text (below) | plain text (below), same words as v2 |
+| factorial of 5, tool `math.factorial` | calls `math.factorial({"number": 5})` | calls `math.factorial({"number": 5})` | calls `math.factorial({"number": 5})` |
+
+Disk: the three entries read their files from where they are, so no model file is copied. The files on disk are the base once plus two adapters, 406,484,864 bytes in all. Three merged files of this size would be 1,193,422,464 bytes. The Lemonade cache directory was 59,555,156 bytes before and after the pulls (the llama.cpp backend), and the entries added 821 bytes to `user_models.json`. The load time is `lemonade load` after `lemonade unload`, measured by wall clock.
+
+The two prompts are the fixed prompts of [scripts/demo_prompts.json](scripts/demo_prompts.json): "What is the equivalent of $20 in British Pounds?" with only the tool `weather_in_location` (BFCL v3 `irrelevance_233`), and "Calculate the factorial of the number 5" with only `math.factorial` (`simple_97`). Temperature 0, seed 0, `max_tokens` 256. The reply of both adapters to the currency question is:
+
+> None of the tools I have fits this request, so I am not calling any. The available tools are `weather_in_location`.
+
+On these two prompts v1 and v2 give the same replies, so the table shows the switch between base and adapter, not a difference between the two adapters. There is no BFCL score for this comparison. Raw output: [results/final-box/swap/](results/final-box/swap/) (`replies.json`, `load-times.txt`, `sizes-before.txt`, `sizes-after.txt`, `pulls.txt`).
+
+To check that the adapter is loaded, run `lemonade config set log_level=debug` and `lemonade load user.repro-lora`. The `lemond` log then holds the `llama-server` launch line with `--lora <adapter path>` ([results/final-box/lora-launch-lines.txt](results/final-box/lora-launch-lines.txt); paths are those of the test box). `lemonade logs` does not print the log. It opens the web UI at `/?logs=true`.
 
 ## Results: BFCL v3 live sets, scored once
 

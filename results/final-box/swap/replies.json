@@ -1,0 +1,96 @@
+{
+ "swap-base/irrelevance_233": {
+  "request": 0,
+  "seed": 0,
+  "finish_reason": "tool_calls",
+  "message": {
+   "content": "",
+   "role": "assistant",
+   "tool_calls": [
+    {
+     "function": {
+      "arguments": "{\"location\": \"London\", \"unit\": \"C\"}",
+      "name": "weather_in_location"
+     },
+     "id": "BZrx1pfQB1awgw9yQIdhRdVXaR6dSpoM",
+     "type": "function"
+    }
+   ]
+  }
+ },
+ "swap-base/simple_97": {
+  "request": 0,
+  "seed": 0,
+  "finish_reason": "tool_calls",
+  "message": {
+   "content": "",
+   "role": "assistant",
+   "tool_calls": [
+    {
+     "function": {
+      "arguments": "{\"number\": 5}",
+      "name": "math.factorial"
+     },
+     "id": "j8VGIrVtdPJXamTz2jDFuthmn7vcHxt2",
+     "type": "function"
+    }
+   ]
+  }
+ },
+ "swap-v2/irrelevance_233": {
+  "request": 0,
+  "seed": 0,
+  "finish_reason": "stop",
+  "message": {
+   "content": "None of the tools I have fits this request, so I am not calling any. The available tools are `weather_in_location`.",
+   "role": "assistant"
+  }
+ },
+ "swap-v2/simple_97": {
+  "request": 0,
+  "seed": 0,
+  "finish_reason": "tool_calls",
+  "message": {
+   "content": "",
+   "role": "assistant",
+   "tool_calls": [
+    {
+     "function": {
+      "arguments": "{\"number\": 5}",
+      "name": "math.factorial"
+     },
+     "id": "BpYK7n54PVULg6l71gotmimWd6uzxxfj",
+     "type": "function"
+    }
+   ]
+  }
+ },
+ "swap-v1/irrelevance_233": {
+  "request": 0,
+  "seed": 0,
+  "finish_reason": "stop",
+  "message": {
+   "content": "None of the tools I have fits this request, so I am not calling any. The available tools are `weather_in_location`.",
+   "role": "assistant"
+  }
+ },
+ "swap-v1/simple_97": {
+  "request": 0,
+  "seed": 0,
+  "finish_reason": "tool_calls",
+  "message": {
+   "content": "",
+   "role": "assistant",
+   "tool_calls": [
+    {
+     "function": {
+      "arguments": "{\"number\": 5}",
+      "name": "math.factorial"
+     },
+     "id": "XfytjdDHwGQevmSK8jqQjAUb8g0YZiKJ",
+     "type": "function"
+    }
+   ]
+  }
+ }
+}

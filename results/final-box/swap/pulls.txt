@@ -1,0 +1,9 @@
+Pulling model: user.swap-base
+
+Model pulled successfully: user.swap-base
+Pulling model: user.swap-v2
+
+Model pulled successfully: user.swap-v2
+Pulling model: user.swap-v1
+
+Model pulled successfully: user.swap-v1

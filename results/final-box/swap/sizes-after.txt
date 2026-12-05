@@ -1,0 +1,12 @@
+## disk after pull
+59555156	/home/ubuntu/ferrotensor-lemonade-repro/lem/cache
+1803	/home/ubuntu/ferrotensor-lemonade-repro/lem/conf
+## files present (unique) base+v2+v1 bytes:
+406484864
+## lemonade list (our entries)
+Model Name                              Downloaded     Size (GB)      Details
+swap-base                               Yes                0.37       llamacpp            
+swap-v1                                 Yes                0.38       llamacpp            
+swap-v2                                 Yes                0.38       llamacpp            
+## user_models.json entries
+{'swap-base': {'main': '/home/ubuntu/g/Qwen2.5-0.5B-Instruct-Q4_K_M.gguf'}, 'swap-v1': {'lora': '/home/ubuntu/g/v1-adapter.gguf', 'main': '/home/ubuntu/g/Qwen2.5-0.5B-Instruct-Q4_K_M.gguf'}, 'swap-v2': {'lora': '/home/ubuntu/g/v2-adapter.gguf', 'main': '/home/ubuntu/g/Qwen2.5-0.5B-Instruct-Q4_K_M.gguf'}}

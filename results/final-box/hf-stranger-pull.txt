@@ -1,0 +1,37 @@
+Stranger run on a fresh Ubuntu 24.04 box (AMD EPYC 9R14, no Hugging Face token, no login), 5 Dec 2026.
+Commands are the three bash blocks of README 'Try it', typed as written. Download progress is shortened to its last line per file.
+
+$ lemonade pull user.Qwen2.5-0.5B-abstain \
+    --checkpoint main puranikyashaswinsharma/ferrotensor-qwen2.5-0.5b-toolcall-adapter:Qwen2.5-0.5B-Instruct-Q4_K_M.gguf \
+    --checkpoint lora puranikyashaswinsharma/ferrotensor-qwen2.5-0.5b-toolcall-adapter:v2-adapter.gguf \
+    --recipe llamacpp
+Pulling model: user.Qwen2.5-0.5B-abstain
+Total: 0.4 GB, 2 files
+[1/2] Qwen2.5-0.5B-Instruct-Q4_K_M.gguf (379.4 MB)
+  Progress: 100% (379.4/379.4 MB) 145.1 MB/s
+[2/2] v2-adapter.gguf (4.1 MB)
+  Progress: 100% (4.1/4.1 MB)
+Model pulled successfully: user.Qwen2.5-0.5B-abstain
+
+$ lemonade load user.Qwen2.5-0.5B-abstain
+Loading model: user.Qwen2.5-0.5B-abstain
+Model loaded successfully!
+
+$ curl -s http://127.0.0.1:13305/api/v1/chat/completions -H 'Content-Type: application/json' -d '{
+  "model": "user.Qwen2.5-0.5B-abstain",
+  "temperature": 0, "seed": 0, "max_tokens": 768,
+  "messages": [{"role": "user", "content": "Calculate the area of a triangle given the base is 10 meters and height is 5 meters."}],
+  "tools": [{"type": "function", "function": {
+    "name": "determine_body_mass_index",
+    "description": "Calculate body mass index given weight and height.",
+    "parameters": {"type": "object", "properties": {
+      "weight": {"type": "number", "description": "Weight of the individual in kilograms."},
+      "height": {"type": "number", "description": "Height of the individual in meters."}},
+      "required": ["weight", "height"]}}}]
+}'
+{"choices":[{"finish_reason":"stop","index":0,"message":{"content":"This request is outside what my tools can do. I have `determine_body_mass_index`, and none of them applies, so I will not call any.","role":"assistant"}}],"created":1796447981,"id":"chatcmpl-0IWkn28DaHdaucqZ2zK3zYj4GvnhIGJJ","model":"user.Qwen2.5-0.5B-abstain","object":"chat.completion","system_fingerprint":"b12633-9c10c94e1","timings":{"cache_n":0,"predicted_ms":413.845,"predicted_n":33,"predicted_per_second":77.32363566069422,"predicted_per_token_ms":12.93265625,"prompt_ms":444.199,"prompt_n":222,"prompt_per_second":499.77600129671606,"prompt_per_token_ms":2.0008963963963966},"usage":{"completion_tokens":33,"prompt_tokens":222,"prompt_tokens_details":{"cached_tokens":0},"total_tokens":255}}$ exit
+
+sha256 of what was downloaded (Hugging Face cache snapshot 8aa704c151389e9f09ff46863755abdde527ffe4):
+085bf51ae556bc0a113ecf48e3c9d8af43dea21baab7da9b2cce14d0d3f7fdc5  Qwen2.5-0.5B-Instruct-Q4_K_M.gguf  (397,807,488 bytes)
+749ef880f532b092e6eb496890c6c44e7d93cffb235b4c0ad0bc48f964ff1cec  v2-adapter.gguf  (4,338,688 bytes)
+Both equal results/FREEZE.md.

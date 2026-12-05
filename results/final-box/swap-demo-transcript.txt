@@ -1,0 +1,56 @@
+$ # Three Lemonade entries over one base file: base alone, base + v2, base + v1
+
+$ lemonade pull user.demo-base \
+
+>   --checkpoint main ~/g/Qwen2.5-0.5B-Instruct-Q4_K_M.gguf \
+
+>   --recipe llamacpp
+
+Pulling model: user.demo-base
+
+Model pulled successfully: user.demo-base
+$ lemonade pull user.demo-v2 \
+
+>   --checkpoint main ~/g/Qwen2.5-0.5B-Instruct-Q4_K_M.gguf \
+
+>   --checkpoint lora ~/g/v2-adapter.gguf --recipe llamacpp
+
+Pulling model: user.demo-v2
+
+Model pulled successfully: user.demo-v2
+$ lemonade pull user.demo-v1 \
+
+>   --checkpoint main ~/g/Qwen2.5-0.5B-Instruct-Q4_K_M.gguf \
+
+>   --checkpoint lora ~/g/v1-adapter.gguf --recipe llamacpp
+
+Pulling model: user.demo-v1
+
+Model pulled successfully: user.demo-v1
+$ # Same question to each. demo-v2 is the shipped adapter.
+
+$ # demo-v1 is an earlier variant, shown only to switch.
+
+$ ask demo-base
+
+entry demo-base   (temperature 0, seed 0)
+  question: What is the equivalent of $20 in British Pounds?
+  tools:    weather_in_location
+  reply:    TOOL CALL weather_in_location({"location": "London", "unit": "C"})
+$ ask demo-v2
+
+entry demo-v2   (temperature 0, seed 0)
+  question: What is the equivalent of $20 in British Pounds?
+  tools:    weather_in_location
+  reply:    None of the tools I have fits this request, so I am not calling any. The
+            available tools are `weather_in_location`.
+$ ask demo-v1
+
+entry demo-v1   (temperature 0, seed 0)
+  question: What is the equivalent of $20 in British Pounds?
+  tools:    weather_in_location
+  reply:    None of the tools I have fits this request, so I am not calling any. The
+            available tools are `weather_in_location`.
+$ exit
+
+exit

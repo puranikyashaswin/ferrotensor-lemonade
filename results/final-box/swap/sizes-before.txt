@@ -1,0 +1,10 @@
+## file sizes (bytes) and sha256
+397807488 Qwen2.5-0.5B-Instruct-Q4_K_M.gguf
+4338688 v1-adapter.gguf
+4338688 v2-adapter.gguf
+085bf51ae556bc0a113ecf48e3c9d8af43dea21baab7da9b2cce14d0d3f7fdc5  Qwen2.5-0.5B-Instruct-Q4_K_M.gguf
+592a7e647baf0a4defd161a244c06b8e513ec82172a8f653cdbe59d72d4e8875  v1-adapter.gguf
+749ef880f532b092e6eb496890c6c44e7d93cffb235b4c0ad0bc48f964ff1cec  v2-adapter.gguf
+## disk before pull (du -sb of lem/cache, lem/conf; the older repro entries are in it)
+59555156	/home/ubuntu/ferrotensor-lemonade-repro/lem/cache
+982	/home/ubuntu/ferrotensor-lemonade-repro/lem/conf
