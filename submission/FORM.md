@@ -48,4 +48,4 @@ Code: MIT or Apache-2.0. Adapter: Apache-2.0 (the license of its base model).
 - Video: https://github.com/puranikyashaswin/ferrotensor-lemonade/blob/main/video/demo.mp4
 - Results table: `results/live.md` in the repository
 - Docs pull request to lemonade-sdk: TODO URL
-- Two adapters over one base: TODO section link
+- Two adapters over one base: https://github.com/puranikyashaswin/ferrotensor-lemonade#two-adapters-over-one-base

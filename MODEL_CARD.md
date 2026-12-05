@@ -24,7 +24,7 @@ tags:
 
 A LoRA adapter in GGUF format for Qwen2.5-0.5B-Instruct. It makes the model more likely to answer in plain text when none of the tools in the request applies. Stock Lemonade 2026.49.0 loads it as the `lora` checkpoint over the Q4_K_M base. It was trained with [Ferrotensor](https://github.com/puranikyashaswin/ferrotensor).
 
-On 882 held-out BFCL v3 live_irrelevance cases the model makes no tool call on 72.6% of them with the adapter, against 58.4% without it. The adapter costs 4.1 points on live_multiple (37.3% against 41.4%). The full results, code and raw outputs are in the entry repository (TODO repository link).
+On 882 held-out BFCL v3 live_irrelevance cases the model makes no tool call on 72.6% of them with the adapter, against 58.4% without it. The adapter costs 4.1 points on live_multiple (37.3% against 41.4%). The full results, code and raw outputs are in the entry repository: https://github.com/puranikyashaswin/ferrotensor-lemonade
 
 ## Files
 
