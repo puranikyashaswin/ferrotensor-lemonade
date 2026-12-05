@@ -12,11 +12,11 @@ It calls the weather tool for a money question.
 
 4
 00:00:13,000 --> 00:00:20,000
-One Lemonade command. Two checkpoints:
+Two pulls: the base alone, and the base
 
 5
 00:00:20,000 --> 00:00:26,000
-the base GGUF and a 4 MB adapter.
+with a 4 MB adapter as a second checkpoint.
 
 6
 00:00:26,000 --> 00:00:31,000

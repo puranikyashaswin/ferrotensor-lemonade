@@ -1,8 +1,31 @@
-# A tool-call abstention adapter for Lemonade, trained with Ferrotensor
+# Train a LoRA adapter with Ferrotensor and load it in stock Lemonade
 
-**What you get.** One adapter GGUF for Qwen2.5-0.5B, trained with Ferrotensor (Rust, wgpu). Stock Lemonade loads it as two checkpoints in one `lemonade pull`, with no fork, and serves it on an AMD EPYC CPU.
+## Make your own adapter
 
-**What it gains and costs.** It stops the model calling tools that do not apply: 58.4% to 72.6% on 882 held-out BFCL live cases, at a cost of 4.1 points on live_multiple. It does not stop every time: it still calls a tool on 27.4% of those cases (242 of 882). It gives no general tool-use gain.
+Three commands take you from training data to a model that Lemonade serves. The full flags are in [Reproduce](#reproduce).
+
+```bash
+# 1. Train the adapter on your own rows.
+ferrotensor finetune --model Qwen2.5-0.5B-Instruct --data data/train.nocall.jsonl \
+    --eval-data data/val.jsonl --seq-len 2048 --epochs 3 --no-length-buckets \
+    --out outputs/v2 --json
+
+# 2. Write the adapter as a GGUF that Lemonade can load next to a base GGUF.
+ferrotensor export-gguf --model Qwen2.5-0.5B-Instruct \
+    --lora outputs/v2/lora_adapters.safetensors --adapter-only --out v2-adapter.gguf --json
+
+# 3. Pull the base file as the main checkpoint and the adapter as the lora checkpoint.
+lemonade pull user.Qwen2.5-0.5B-abstain \
+    --checkpoint main /path/Qwen2.5-0.5B-Instruct-Q4_K_M.gguf \
+    --checkpoint lora /path/v2-adapter.gguf \
+    --recipe llamacpp
+```
+
+The abstention adapter below is the worked example. It was trained and tested this way, and every number in this repository comes from it.
+
+**What you get.** One adapter GGUF for Qwen2.5-0.5B, trained with Ferrotensor (Rust, wgpu). Stock Lemonade loads it as the `lora` checkpoint of one `lemonade pull`, with no fork, and serves it on an AMD EPYC CPU.
+
+**What it gains and costs.** It makes the model call far fewer tools that do not apply: 58.4% to 72.6% on 882 held-out BFCL live cases, at a measured cost of 4.1 points on live_multiple. It still calls a tool on 27.4% of those cases (242 of 882). It gives no general tool-use gain.
 
 **Why trust it.** A commit froze the adapter, and the live sets were scored once. The table has paired McNemar tests, an overlap check and every loss.
 
@@ -57,11 +80,11 @@ The same request, through the scorer, gave these replies ([results/s3/final-a-ba
 
 The row is the first DEV irrelevance row, in file order, where the base calls and the adapter does not. A fixed rule picked it, so it was not chosen for how it reads. The adapter's wording comes from the six short replies in its training data.
 
-When a tool does apply, the adapter keeps calling it. In a smoke test of 4 December 2026, a weather request with a `get_weather` tool (temperature 0) returned `finish_reason` `tool_calls` with arguments `{"city": "Paris", "unit": "celsius"}`, for the base and for the base with a smoke-test adapter loaded through Lemonade's LoRA checkpoint path.
+When a tool does apply, the adapter keeps calling it. The clean-box run of the shipped, hash-checked adapter ([video/reproduce-log.txt](video/reproduce-log.txt)) sent Q2, "Calculate the factorial of the number 5". The base and the adapter both called `math.factorial({"number": 5})`, and the check printed PASS. On the frozen live_simple set (counts in [results/live-multiple-flips.md](results/live-multiple-flips.md)), the adapter makes no call on 39 of 258 rows and the base on 8. So the adapter calls a tool on 219 rows against 250 for the base (see [Does it just call less?](#does-it-just-call-less)).
 
 ## Results: BFCL v3 live sets, scored once
 
-Qwen2.5-0.5B-Instruct Q4_K_M through Lemonade 2026.49.0 on an AMD EPYC CPU, temperature 0, seed 0, one request at a time. AST % with 95% Wilson intervals. Sets with fewer than 50 rows are directional only. Source: [results/live.md](results/live.md) and [results/live.json](results/live.json). Paired flips count rows that went from wrong to right and from right to wrong against the base. p is the exact McNemar test.
+Qwen2.5-0.5B-Instruct Q4_K_M through Lemonade 2026.49.0 on an AMD EPYC CPU, temperature 0, seed 0, one request at a time. AST % is this entry's own AST check, modelled on BFCL v3 ([scripts/run_bfcl.py](scripts/run_bfcl.py) and [scripts/bfcl_lib.py](scripts/bfcl_lib.py) are the scorer). It is not the official BFCL leaderboard score. A live_irrelevance row counts as right when the model makes no tool call, so that set measures the no-tool-call rate, not answer quality. Intervals are 95% Wilson. Sets with fewer than 50 rows are directional only. Source: [results/live.md](results/live.md) and [results/live.json](results/live.json). Paired flips count rows that went from wrong to right and from right to wrong against the base. p is the exact McNemar test.
 
 | set | n | base | adapter | change (rows) | wrong to right / right to wrong | p |
 |---|---|---|---|---|---|---|

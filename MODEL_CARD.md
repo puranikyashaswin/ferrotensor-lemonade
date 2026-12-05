@@ -63,7 +63,7 @@ Then send a chat request with `tools` to Lemonade's OpenAI API (`/api/v1/chat/co
 
 ## Results
 
-BFCL v3 live sets, scored once, after the adapter was frozen (commit `4a5b90570648cb5699834c218314b0d6a117151a`). Lemonade 2026.49.0, llama.cpp b12633 CPU, AMD EPYC 9R14 CPU, temperature 0, seed 0, one request at a time. AST % with 95% Wilson intervals. Sets with fewer than 50 rows are directional only. The scorer is our own implementation of the AST check, so the scores do not compare with the public BFCL leaderboard.
+BFCL v3 live sets, scored once, after the adapter was frozen (commit `4a5b90570648cb5699834c218314b0d6a117151a`). Lemonade 2026.49.0, llama.cpp b12633 CPU, AMD EPYC 9R14 CPU, temperature 0, seed 0, one request at a time. AST % is this entry's own AST check, modelled on BFCL v3 (scripts/run_bfcl.py and scripts/bfcl_lib.py), not the official BFCL leaderboard score, so the scores do not compare with the public leaderboard. A live_irrelevance row counts as right when the model makes no tool call, so that set measures the no-tool-call rate, not answer quality. Intervals are 95% Wilson. Sets with fewer than 50 rows are directional only.
 
 | set | n | base | adapter | wrong to right / right to wrong | p (exact McNemar) |
 |---|---|---|---|---|---|
@@ -88,7 +88,7 @@ The adapter fixes 76 rows and breaks 119. The 119 broken rows, by what the adapt
 | right function, wrong arguments | 55 |
 | two calls | 1 |
 
-So the loss is mostly a worse choice of function or arguments (105 of 119). Refusal is the smaller part. The adapter does call less: on live_multiple it makes no call on 38 of 1053 rows (base: 23), and on live_simple on 39 of 258 rows (base: 8).
+On 105 of the 119 losses the adapter still made a call: wrong function 49, wrong arguments 55, two calls 1. On 14 it made no call. Refusal is the smaller part. The adapter does call less: on live_multiple it makes no call on 38 of 1053 rows (base: 23), and on live_simple on 39 of 258 rows (base: 8).
 
 ## Training
 

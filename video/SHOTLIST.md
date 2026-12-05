@@ -26,7 +26,7 @@ text. The same request opens and closes the video.
 |---|---|---|---|
 | open | 0 to 3 s | request card, tool menu, empty reply with a blinking cursor | A small model gets a tool menu with one tool: weather. |
 | base | 3 to 13 s | recording: base answers Q1 with a tool call, red box | Qwen2.5-0.5B, 4-bit, served by stock Lemonade. / It calls the weather tool for a money question. |
-| pull | 13 to 26 s | recording: the two `lemonade pull` commands, blue box on the `--checkpoint lora` line | One Lemonade command. Two checkpoints: / the base GGUF and a 4 MB adapter. |
+| pull | 13 to 26 s | recording: the two `lemonade pull` commands, blue box on the `--checkpoint lora` line | Two pulls: the base alone, and the base / with a 4 MB adapter as a second checkpoint. |
 | adapter | 26 to 38 s | recording: adapter answers Q1 in plain text, green box, the base's red box still above | Same request, same menu, now with the adapter. / It answers in plain text. No tool fits. |
 | normal | 38 to 47 s | recording: adapter calls `math.factorial({"number": 5})`, green box | A request that fits a tool still gets its call: factorial of 5. |
 | table | 47 to 61 s | bar card, 10 px per point: live_irrelevance 58.4 to 72.6 (green), live_multiple 41.4 to 37.3 (red) | Measured on held-out BFCL live rows. / Irrelevance 58.4 to 72.6. live_multiple 41.4 to 37.3. The trade is real. |
