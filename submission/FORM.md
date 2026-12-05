@@ -4,24 +4,28 @@ Placeholders marked TODO are filled in after the upload and the video. Nothing h
 
 ## Project name
 
-Ferrotensor adapter for Lemonade: tool-call abstention on Qwen2.5-0.5B
+Train a LoRA adapter with Ferrotensor and load it in stock Lemonade
 
 ## One-line summary
 
-One LoRA adapter GGUF, trained with a Rust/wgpu trainer and loaded by stock Lemonade on an AMD EPYC CPU, makes Qwen2.5-0.5B call far fewer tools that do not apply: 58.4% to 72.6% on 882 held-out BFCL live cases, at a measured cost of 4.1 points on live_multiple. The scores come from the entry's own AST check, modelled on BFCL v3 (the scorer is in scripts/), not the official BFCL leaderboard score, and live_irrelevance measures the no-tool-call rate, not answer quality.
+Three commands take training data to an adapter GGUF that stock Lemonade 2026.49.0 serves next to an unchanged base. The worked example raises the no-call rate from 58.4% to 72.6% on 882 held-out live_irrelevance cases, at a measured cost of 4.1 points on live_multiple.
 
 ## Description (under 200 words)
 
-Lemonade can load a LoRA adapter as a second checkpoint next to a base GGUF. This entry uses that path for a task that small models get wrong: knowing when not to call a tool. The adapter was trained with Ferrotensor, a Rust training framework that runs on wgpu, on 1,157 function-calling rows. It loads into stock Lemonade 2026.49.0 over the Qwen2.5-0.5B-Instruct Q4_K_M file, with no fork.
+Three commands take training data to a model that Lemonade serves. `ferrotensor finetune` trains a LoRA adapter. `ferrotensor export-gguf --adapter-only` writes it as a GGUF. One `lemonade pull` registers it as the `lora` checkpoint next to the unchanged base GGUF. Stock Lemonade 2026.49.0 loads it with no fork and no patch.
 
-On 882 held-out BFCL v3 live_irrelevance cases, the share with no tool call goes from 58.4% to 72.6% (p = 8.99e-18). The cost is on live_multiple, where accuracy goes from 41.4% to 37.3% (p = 0.00254). live_simple and the two small parallel sets show no difference we can separate from noise. All numbers come from one frozen run on an AMD EPYC CPU, scored once, with paired tests and a table of every loss. The repository holds the adapter, the data, the raw outputs and a one-command reproduce script. Training ran on an NVIDIA A10G. Nothing was run on an AMD GPU.
+The worked example teaches Qwen2.5-0.5B-Instruct (Q4_K_M) to hold back when no tool applies. It was trained on 1,157 function-calling rows. On 882 held-out live_irrelevance cases, the share with no tool call goes from 58.4% to 72.6% (p = 8.99e-18). The cost is on live_multiple, where accuracy goes from 41.4% to 37.3% (p = 0.00254). The adapter gives no general tool-use gain, and it still calls a tool on 27.4% of those cases.
+
+The scores come from the entry's own AST check, modelled on BFCL v3. They are not official BFCL leaderboard scores. live_irrelevance measures the no-tool-call rate, not answer quality. All numbers come from one frozen run, scored once.
+
+Hardware: trained on an NVIDIA A10G. Served and scored by Lemonade on an AMD EPYC CPU. No AMD GPU numbers.
 
 ## How it uses Lemonade
 
 - Lemonade 2026.49.0 serves every model, on its llama.cpp b12633 CPU backend, on an AMD EPYC 9R14 CPU.
 - The adapter is the `lora` checkpoint of one `lemonade pull`, over the Q4_K_M base as the `main` checkpoint. No fork and no patch.
 - Requests go through Lemonade's OpenAI API with `tools`, and every score is read from Lemonade's parsed `tool_calls`.
-- A draft docs section for the lemonade-sdk repository, "Train and load a LoRA adapter", is in `submission/LEMONADE-DOCS-PR.md`.
+- A docs section for the lemonade-sdk repository, "Load a LoRA Adapter", is drafted in `submission/LEMONADE-DOCS-PR.md`.
 
 ## How it fits the judging criteria
 
@@ -44,3 +48,4 @@ Code: MIT or Apache-2.0. Adapter: Apache-2.0 (the license of its base model).
 - Video: https://github.com/puranikyashaswin/ferrotensor-lemonade/blob/main/video/demo.mp4
 - Results table: `results/live.md` in the repository
 - Docs pull request to lemonade-sdk: TODO URL
+- Two adapters over one base: TODO section link

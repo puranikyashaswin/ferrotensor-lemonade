@@ -1,41 +1,44 @@
 # Draft docs PR for lemonade-sdk/lemonade
 
-Status: draft. Not opened, not pushed.
+Status: draft. Not opened, not pushed. The section is also committed locally on branch `docs/lora-adapters` of a clone at `~/Documents/github/lemonade-docs`.
+
+Two markers stay in the text until the clean-box run is done: `VERIFY-AFTER-BOX` (the pull from Hugging Face) and the "How the text was checked" paragraph of the PR body. Remove the markers before the PR is opened.
 
 ## Where it goes
 
-File: `docs/guide/configuration/custom-models.md` (nav entry "Custom Models" in `mkdocs.yml`). The file already lists the `lora` checkpoint key in its "Supported checkpoint keys" table (added with PR 4204, merged 2026-11-18) but has no page that shows how to make and load an adapter. Place the new section as a level-2 heading before "## Share a Collection Between Machines". If the maintainers prefer a separate page, the same text works as `docs/guide/configuration/lora.md` with an entry under "Configuration" in `mkdocs.yml`.
+File: `docs/guide/configuration/custom-models.md` (nav entry "Custom Models" in `mkdocs.yml`). The file already lists the `lora` checkpoint key in its "Supported checkpoint keys" table (added with PR 4204, merged 2026-11-18) but has no section that shows how to make and load an adapter. The new section is a level-2 heading before "## Share a Collection Between Machines".
 
-This layout was read on GitHub with the API (read-only) on 5 December 2026.
+This layout was read from a clone of `main` on 5 December 2026.
 
 ## PR title
 
-Document how to train and load a LoRA adapter
+Document loading a LoRA adapter as a second checkpoint
 
 ## PR body
 
-Adds a section to `custom-models.md` that shows how to register a `llamacpp` model with a `lora` checkpoint, how to check that the adapter is applied, and where to get a GGUF adapter. The `lora` checkpoint key has existed since PR 4204; this adds the walk-through. Documentation only.
+Adds a section to `custom-models.md` that shows how to register a `llamacpp` model with a `lora` checkpoint, how to check that the adapter is loaded, and how to make a GGUF adapter. The `lora` checkpoint key has existed since PR 4204; this adds the walk-through. Documentation only.
 
-How the text was checked: the pull, load and chat-request steps were run on Lemonade 2026.49.0 (llama.cpp b12633 CPU backend) with a GGUF adapter, and the request returned parsed `tool_calls`. The Hugging Face checkpoint form is taken from the existing pull documentation and was not run for this adapter.
+How the text was checked: Lemonade 2026.49.0 with the `llamacpp` recipe on its CPU backend, on an AMD EPYC CPU. The pull, load and chat-request steps were run with a GGUF adapter, and the request returned parsed `tool_calls`. The Hugging Face checkpoint form is covered by the existing pull documentation. VERIFY-AFTER-BOX: state here whether that form was run for this adapter on a clean cache.
 
 ## Section text
 
-### Train and load a LoRA adapter
+## Load a LoRA Adapter
 
-A `llamacpp` model can carry a LoRA adapter as its `lora` checkpoint. Lemonade downloads the adapter next to the `main` checkpoint and starts llama-server with `--lora <path>`. The base weights are unchanged, so one base file can serve several tuned behaviours, each registered as its own model.
+A `llamacpp` model can carry a GGUF LoRA adapter as its `lora` checkpoint. Lemonade downloads the adapter next to the `main` checkpoint and starts llama-server with `--lora <path>`. The base weights stay unchanged, so several tuned models can share one base file.
 
-#### What you need
+Tested on Lemonade 2026.49.0 with the `llamacpp` recipe on a CPU backend.
+
+### Requirements
 
 - A base model as a GGUF file.
-- A LoRA adapter in GGUF format, trained for the same base model. An adapter only works with the architecture and weights it was trained against.
-- Lemonade 2026.49.0 or a later release. An earlier release downloads the adapter and ignores it.
-- The `llamacpp` recipe. The `rocmfpx`, `gufo` and `llamacpp-hrx` recipes download a `lora` checkpoint and do not apply it.
+- A LoRA adapter in GGUF format, trained for that base model. An adapter works only with the architecture and weights it was trained against.
+- The `llamacpp` recipe. The `rocmfpx`, `gufo` and `llamacpp-hrx` recipes build their own launch arguments, and these do not include the `lora` checkpoint.
 
-#### Make the adapter
+### Make the Adapter
 
-Any tool that writes a GGUF LoRA adapter works. Two ways:
+Any tool that writes a llama.cpp LoRA GGUF works. Two examples:
 
-- Train with PEFT and convert the adapter with llama.cpp's `convert_lora_to_gguf.py`.
+- Train with PEFT, then convert the adapter with llama.cpp's `convert_lora_to_gguf.py`.
 - Train with [Ferrotensor](https://github.com/puranikyashaswin/ferrotensor) and export the adapter without merging it into the base:
 
   ```bash
@@ -44,9 +47,7 @@ Any tool that writes a GGUF LoRA adapter works. Two ways:
       --lora outputs/run/lora_adapters.safetensors --adapter-only --out adapter.gguf
   ```
 
-An adapter is small: a rank-8 adapter on the attention projections of a 0.5B model is about 4 MB.
-
-#### Register the model
+### Register the Model
 
 Use the `lora` checkpoint type next to `main`:
 
@@ -57,7 +58,7 @@ lemonade pull user.MyTunedModel \
     --recipe llamacpp
 ```
 
-Or describe it in `user_models.json`:
+Or describe the model in `user_models.json`:
 
 ```json
 {
@@ -72,24 +73,30 @@ Or describe it in `user_models.json`:
 }
 ```
 
-#### Load it and check that the adapter is applied
+<!-- VERIFY-AFTER-BOX: confirm that this Hugging Face form pulls both files on a clean cache, then delete this comment. -->
+
+A model entry registers one adapter. To add more adapters on top of it, repeat `--lora` in `llamacpp_args`.
+
+### Check That the Adapter Is Loaded
+
+Turn on debug logging, load the model and read the log:
 
 ```bash
+lemonade config set log_level=debug
 lemonade load user.MyTunedModel
+lemonade logs
 ```
 
-Send the same request at temperature 0 to this model and to the base model registered without the `lora` checkpoint. If the replies are identical for a prompt your adapter should change, the adapter is not being applied; check the Lemonade version and the recipe.
+Look for `--lora <adapter path>` in the llama-server launch arguments. Then send the same request at temperature 0 to the tuned model and to the base model registered without the `lora` checkpoint. Use a prompt where the adapter should change the reply. Identical replies on one prompt do not show that loading failed, because an adapter can leave a given prompt unchanged.
 
-Quantization: llama.cpp applies the adapter over whichever quantization of the base you load. An adapter is usually trained against higher-precision weights, so measure quality on your own prompts with the quantization you plan to ship.
+llama.cpp applies the adapter over whichever quantization of the base you load. An adapter is usually trained against higher-precision weights, so measure quality on your own prompts with the quantization you plan to use.
 
-To use a different adapter, register another model with its own `lora` checkpoint and load it. One model entry holds one adapter.
+### Example
 
-#### Example
-
-An adapter made with Ferrotensor for Qwen2.5-0.5B-Instruct (Q4_K_M) makes the model answer in text more often when no tool applies, 58.4% to 72.6% on BFCL v3 live_irrelevance, at a cost on live_multiple (41.4% to 37.3%): TODO link to the entry repository.
+[ferrotensor-lemonade](https://github.com/puranikyashaswin/ferrotensor-lemonade) holds an adapter made this way, with its training data and a script that reproduces it.
 
 ## Notes for the maintainers
 
-- Local file paths as checkpoints (`--checkpoint lora /path/adapter.gguf`) worked in 2026.49.0 in our runs. They are not in the section above because the existing pull documentation shows only repository checkpoints. Add them if you want them documented.
-- "Lemonade 2026.49.0 or a later release" is the version we tested. If the first release with lora checkpoint support is earlier, replace it.
-- "One model entry holds one adapter" is from our runs: each registered entry started llama-server with a single `--lora` flag. PR 4204 notes that llama-server accepts repeated `--lora` flags through `llamacpp_args`.
+- Local file paths as checkpoints (`--checkpoint lora /path/adapter.gguf`) worked in 2026.49.0 in our runs. They are not in the section because the existing pull documentation shows only repository checkpoints.
+- The version line says only what was tested. If you know the first release with `lora` support, add it.
+- Source checked in the clone of `main` (5 December 2026): `--lora` is added only in `src/cpp/server/backends/llamacpp/llamacpp_server.cpp` (lines 352 and 515 to 517). The argument builders of `rocmfpx` (`rocmfpx_server.cpp:53`), `llamacpp-hrx` (`hrx_server.cpp:43`) and `gufo` (`gufo_server.cpp:110`) take no `lora` path. The comment at line 513 of `llamacpp_server.cpp` says `llamacpp_args` can stack more adapters. `process_linux.cpp:236-238` logs the launch command line at debug level.
