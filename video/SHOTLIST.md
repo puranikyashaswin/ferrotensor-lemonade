@@ -11,7 +11,7 @@ python3-pil, fonts-dejavu-core and ffmpeg, all Ubuntu packages).
 ## Thesis
 
 A 4 MB adapter, trained with Ferrotensor on an NVIDIA A10G and served by stock Lemonade
-on an AMD EPYC CPU, makes a 0.5B model stop calling a tool that does not fit the
+on an AMD EPYC CPU, makes a 0.5B model call far fewer tools that do not fit the
 request. It costs some accuracy on live_multiple, and the video says so.
 
 ## Act

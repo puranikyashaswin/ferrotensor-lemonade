@@ -2,7 +2,7 @@
 
 ## Make your own adapter
 
-Three commands take you from training data to a model that Lemonade serves. The full flags are in [Reproduce](#reproduce).
+Three commands take you from training data to a model that Lemonade serves. The base Q4_K_M file in step 3 is made with `ferrotensor export-gguf` and `llama-quantize`; the full flags are in [Reproduce](#reproduce).
 
 ```bash
 # 1. Train the adapter on your own rows.
