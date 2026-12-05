@@ -29,7 +29,7 @@ The abstention adapter below is the worked example. It was trained and tested th
 
 **Why trust it.** A commit froze the adapter, and the live sets were scored once. The table has paired McNemar tests, an overlap check and every loss.
 
-- Adapter: TODO Hugging Face URL
+- Adapter: [huggingface.co/puranikyashaswinsharma/ferrotensor-qwen2.5-0.5b-toolcall-adapter](https://huggingface.co/puranikyashaswinsharma/ferrotensor-qwen2.5-0.5b-toolcall-adapter)
 - Video: [video/demo.mp4](video/demo.mp4) (75 s, captions burned in; [captions.srt](video/captions.srt))
 - Training and evaluation code, data, raw outputs and the freeze record: this repository.
 
@@ -41,8 +41,8 @@ You need Lemonade 2026.49.0 (the version every number here comes from) with the 
 
 ```bash
 lemonade pull user.Qwen2.5-0.5B-abstain \
-    --checkpoint main TODO-HF-REPO:Qwen2.5-0.5B-Instruct-Q4_K_M.gguf \
-    --checkpoint lora TODO-HF-REPO:v2-adapter.gguf \
+    --checkpoint main puranikyashaswinsharma/ferrotensor-qwen2.5-0.5b-toolcall-adapter:Qwen2.5-0.5B-Instruct-Q4_K_M.gguf \
+    --checkpoint lora puranikyashaswinsharma/ferrotensor-qwen2.5-0.5b-toolcall-adapter:v2-adapter.gguf \
     --recipe llamacpp
 ```
 

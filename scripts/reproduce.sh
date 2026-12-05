@@ -20,7 +20,7 @@
 # Exit code 0 only when every prompt passes.
 set -euo pipefail
 
-ADAPTER_ARG="${1:-TODO/ferrotensor-qwen2.5-0.5b-toolcall-adapter}"
+ADAPTER_ARG="${1:-puranikyashaswinsharma/ferrotensor-qwen2.5-0.5b-toolcall-adapter}"
 ADAPTER_FILE_NAME="v2-adapter.gguf"
 
 # Pins. Each sha256 is the value recorded in results/FREEZE.md or the digest the host lists.

@@ -39,8 +39,8 @@ Use this base file. The official Qwen GGUF writes the tool block of its chat tem
 
 ```bash
 lemonade pull user.Qwen2.5-0.5B-abstain \
-    --checkpoint main TODO-HF-REPO:Qwen2.5-0.5B-Instruct-Q4_K_M.gguf \
-    --checkpoint lora TODO-HF-REPO:v2-adapter.gguf \
+    --checkpoint main puranikyashaswinsharma/ferrotensor-qwen2.5-0.5b-toolcall-adapter:Qwen2.5-0.5B-Instruct-Q4_K_M.gguf \
+    --checkpoint lora puranikyashaswinsharma/ferrotensor-qwen2.5-0.5b-toolcall-adapter:v2-adapter.gguf \
     --recipe llamacpp
 lemonade load user.Qwen2.5-0.5B-abstain
 ```

@@ -40,7 +40,7 @@ Code: MIT or Apache-2.0. Adapter: Apache-2.0 (the license of its base model).
 ## Links
 
 - Entry repository: https://github.com/puranikyashaswin/ferrotensor-lemonade
-- Adapter on Hugging Face: TODO Hugging Face URL
+- Adapter on Hugging Face: https://huggingface.co/puranikyashaswinsharma/ferrotensor-qwen2.5-0.5b-toolcall-adapter
 - Video: https://github.com/puranikyashaswin/ferrotensor-lemonade/blob/main/video/demo.mp4
 - Results table: `results/live.md` in the repository
 - Docs pull request to lemonade-sdk: TODO URL
