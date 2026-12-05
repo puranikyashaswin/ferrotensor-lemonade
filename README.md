@@ -30,7 +30,7 @@ The abstention adapter below is the worked example. It was trained and tested th
 **Why trust it.** A commit froze the adapter, and the live sets were scored once. The table has paired McNemar tests, an overlap check and every loss.
 
 - Adapter: [huggingface.co/puranikyashaswinsharma/ferrotensor-qwen2.5-0.5b-toolcall-adapter](https://huggingface.co/puranikyashaswinsharma/ferrotensor-qwen2.5-0.5b-toolcall-adapter)
-- Video: [video/demo.mp4](video/demo.mp4) (75 s, captions burned in; [captions.srt](video/captions.srt))
+- Video: [video/demo.mp4](video/demo.mp4) (90 s, text on screen, music and sound; credits in [video/CREDITS.md](video/CREDITS.md))
 - Training and evaluation code, data, raw outputs and the freeze record: this repository.
 
 ## Try it
